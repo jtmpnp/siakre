@@ -289,8 +289,12 @@
       font-size: .72rem; color: var(--gray-600);
       margin-bottom: .5rem;
     }
+    .scroll-hint { display: none; }
+    @media (max-width: 768px) {
+      .scroll-hint { display: flex; }
+    }
     .scroll-hint svg { width: 14px; height: 14px; stroke: var(--orange); fill: none; stroke-width: 2; }
-    .akred-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .68rem; table-layout: fixed; }
+    .akred-table { width: 100%; min-width: 1050px; border-collapse: separate; border-spacing: 0; font-size: .68rem; table-layout: fixed; }
     .akred-table th, .akred-table td {
       border: none;
       box-shadow: inset -1px -1px 0 0 #c8d3e6, inset 1px 1px 0 0 #c8d3e6;
@@ -329,19 +333,18 @@
     .th-datadukung { width: 17.8%; font-size: .71rem !important; }
 
     .akred-table .section-row td {
-      background: linear-gradient(90deg, #2eab6e, #38c27d);
-      color: var(--white);
+      background: #fff;
+      color: var(--navy);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700; font-size: .82rem;
-      padding: .6rem .85rem;
+      padding: .5rem .9rem;
       letter-spacing: .01em;
       width: 100%;
-      box-shadow: none;
     }
     .akred-table .sub-row td {
       background: #dceaf0; color: var(--navy);
       font-weight: 700; font-size: .75rem;
-      padding: .45rem .85rem;
+      padding: .4rem .9rem;
       box-shadow: inset 0 1px 0 0 #b9d4e0, inset 0 -1px 0 0 #b9d4e0;
       width: 100%;
     }
@@ -378,9 +381,83 @@
       border-radius: 50%; background: #d6e4f7;
       color: var(--navy); font-weight: 700; font-size: .76rem;
     }
+    .skor-badge.skor-empty { background: #eef1f5; color: var(--gray-600, #6b7280); font-weight: 500; }
+    .skor-select {
+      width: 44px; padding: .2rem 0; text-align: center; text-align-last: center;
+      font-size: .76rem; font-weight: 700; color: var(--navy);
+      border: 1px solid #b9c8e0; border-radius: 6px; background: #eaf1fb;
+      cursor: pointer; appearance: auto; -webkit-appearance: menulist;
+    }
+    .skor-select:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+
+    /* ===== TOTAL SKOR BAR ===== */
+    .total-skor-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem .9rem;
+      margin-top: .6rem; padding: .6rem .9rem;
+      background: #eef4fc; border: 1px solid #cfe0f5; border-radius: 8px;
+      font-size: .8rem; color: var(--navy);
+    }
+    .total-skor-bar.is-visible { display: flex; }
+    .total-skor-bar .total-skor-label { color: var(--gray-600, #6b7280); font-weight: 500; }
+    .total-skor-bar .total-skor-value,
+    .total-skor-bar #totalSkorCount,
+    .total-skor-bar #totalSkorAvg { font-weight: 700; color: var(--orange); }
+    .total-skor-bar .total-skor-sep { color: #b9c8e0; }
     .td-datadukung { width: 17.8%; white-space: pre-line; }
+    .btn-upload-doc {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: .25rem; margin-top: .3rem; padding: .3rem .6rem;
+      font-size: .72rem; font-weight: 600; color: var(--orange);
+      font-family: inherit; line-height: 1; text-align: center;
+      white-space: nowrap; box-sizing: border-box;
+      appearance: none; -webkit-appearance: none;
+      border: 1px dashed var(--orange); border-radius: 6px;
+      cursor: pointer; user-select: none; background: rgba(232,92,26,.06);
+      transition: background .15s;
+    }
+    .btn-upload-doc:hover { background: rgba(232,92,26,.14); }
+    .btn-add-link {
+      color: #1a56ab; border-color: #1a56ab; background: rgba(26,86,171,.06);
+    }
+    .btn-add-link:hover { background: rgba(26,86,171,.14); }
+    .upload-status { font-size: .7rem; color: var(--gray-600); margin-left: .3rem; }
+    .doc-uploaded-wrap { display: inline-flex; align-items: center; }
+    .btn-del-doc {
+      border: none; background: none; cursor: pointer;
+      color: #c0392b; font-size: .95rem; font-weight: 700;
+      line-height: 1; padding: 0 .3rem; margin-left: .1rem;
+    }
+    .btn-del-doc:hover { color: #e74c3c; }
+    .btn-rename-doc {
+      border: none; background: none; cursor: pointer;
+      color: #6b7280; font-size: .85rem; line-height: 1;
+      padding: 0 .2rem; margin-left: .2rem;
+    }
+    .btn-rename-doc:hover { color: var(--orange); }
     .link-doc { color: #1a56db; text-decoration: underline; font-size: .72rem; display: block; }
     .link-doc:hover { color: var(--orange); }
+
+    /* ===== PROGRESS BAR UPLOAD/HAPUS DOKUMEN ===== */
+    .doc-progress-wrap {
+      display: none; align-items: center; gap: .4rem;
+      margin-top: .3rem; width: 100%; max-width: 220px;
+    }
+    .doc-progress-wrap.is-active { display: flex; }
+    .doc-progress-track {
+      position: relative; flex: 1; height: 6px; border-radius: 999px;
+      background: var(--gray-100); overflow: hidden;
+    }
+    .doc-progress-fill {
+      position: absolute; top: 0; left: 0; height: 100%; width: 0%;
+      border-radius: 999px; background: var(--orange);
+      transition: width .18s ease;
+    }
+    .doc-progress-wrap.is-error .doc-progress-fill { background: #e74c3c; }
+    .doc-progress-wrap.is-done .doc-progress-fill { background: #2ecc71; }
+    .doc-progress-text {
+      font-size: .68rem; font-weight: 700; color: var(--gray-600);
+      min-width: 32px; text-align: right; flex-shrink: 0;
+    }
 
     /* ===== KOLOM SKOR CAPAIAN: collapsible & dipindah ke ujung kanan ===== */
     /* Kolom "Skor Capaian" disembunyikan secara default (tertutup),
@@ -621,9 +698,12 @@
       </div>
       <div class="year-group">
         <span class="year-label">Tahun:</span>
-        <button class="year-btn active" onclick="setYear(2023, this)">2023</button>
-        <button class="year-btn" onclick="setYear(2028, this)">2028</button>
+        <button class="year-btn active" onclick="setYear(2028, this)">2028</button>
+        <button class="year-btn" onclick="setYear(2023, this)">2023</button>
       </div>
+      <button class="toggle-skor-btn" id="adminModeBtn" onclick="toggleAdminMode()" type="button" style="display:none">
+        🔒 Mode Admin
+      </button>
       <button class="toggle-skor-btn" id="toggleSkorBtn" onclick="toggleSkor()" type="button">
         <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
         <span id="toggleSkorLabel">Tampilkan Skor Capaian</span>
@@ -631,6 +711,10 @@
     </div>
   </div>
 
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+    Geser tabel ke kanan untuk melihat kolom lainnya
+  </div>
   <div class="akred-table-wrap skor-collapsed" id="akredTableWrap">
     <table class="akred-table">
   <colgroup>
@@ -648,7 +732,7 @@
   <thead>
       <tr>
           <th rowspan="2" class="th-no">No</th>
-          <th rowspan="2" class="th-kriteria">Elemen</th>
+          <th rowspan="2" class="th-kriteria" id="thKriteria">Elemen</th>
           <th rowspan="2" class="th-indikator">Indikator</th>
           <th colspan="5" class="penilaian-head">Kriteria Penilaian</th>
           <th rowspan="2" class="th-datadukung col-datadukung">Dokumen<br>(LKPS / Data Dukung)</th>
@@ -672,6 +756,14 @@
   </div>
 
   <div class="pagination-wrap" id="paginationWrap"></div>
+
+  <div class="total-skor-bar" id="totalSkorBar">
+    <span><span class="total-skor-label">Skor Terisi:</span> <span id="totalSkorCount">0 / 0</span></span>
+    <span class="total-skor-sep">•</span>
+    <span><span class="total-skor-label">Total Skor Capaian:</span> <span class="total-skor-value" id="totalSkorValue">0</span></span>
+    <span class="total-skor-sep">•</span>
+    <span><span class="total-skor-label">Rata-rata:</span> <span id="totalSkorAvg">0</span></span>
+  </div>
 </div>
 
 <!-- FOOTER -->
@@ -737,12 +829,7 @@
         "p0": "Unit Pengelola Program Studi (UPPS) tidak mampu:\n1) mengidentifikasi kondisi lingkungan dan industri yang relevan; dan\n2) menetapkan posisi relatif program studi terhadap lingkungannya.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   },
@@ -761,12 +848,7 @@
         "p0": "Profil UPPS tidak menunjukkan keserbacakupan informasi yang jelas dengan data dan informasi yang disampaikan pada masing-masing kriteria.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   },
@@ -785,12 +867,7 @@
         "p0": "UPPS memiliki misi, tujuan, dan strategi yang tidak terkait dengan strategi perguruan tinggi dan pengembangan program studi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 4,
@@ -804,12 +881,7 @@
         "p0": "Tidak ada mekanisme dalam penyusunan dan penetapan visi, misi, tujuan dan strategi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 5,
@@ -823,12 +895,7 @@
         "p0": "Tidak dipahami oleh seluruh sivitas akademika dan tenaga kependidikan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Sosialisasi yang efektif tercermin dari tingkat pemahaman pihak terkait (sivitas akademika dan tenaga kependidikan)."},{"span":1,"text":"Dipahami dengan baik oleh seluruh sivitas akademika dan tenaga kependidikan."},{"span":1,"text":"Dipahami dengan baik oleh sebagian sivitas akademika dan tenaga kependidikan."},{"span":1,"text":"Kurang dipahami oleh sivitas akademika dan tenaga kependidikan."},{"span":1,"text":"Tidak dipahami oleh seluruh sivitas akademika dan tenaga kependidikan."}]
       },
       {
@@ -843,12 +910,7 @@
         "p0": "Tidak memiliki strategi untuk mencapai tujuan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   },
@@ -867,12 +929,7 @@
         "p0": "UPPS tidak memiliki dokumen formal struktur organisasi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -886,12 +943,7 @@
         "p0": "Tidak ada skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 8,
@@ -905,12 +957,7 @@
         "p0": "Tidak ada skor kurang dari 2.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Terdapat bukti/pengakuan yang sahih bahwa pimpinan UPPS memiliki karakter kepemimpinan operasional, organisasi, dan publik."},{"span":1,"text":"Terdapat bukti/pengakuan yang sahih bahwa pimpinan UPPS memiliki 2 karakter di antara kepemimpinan operasional, organisasi, dan publik."},{"span":1,"text":"Terdapat bukti/pengakuan yang sahih bahwa pimpinan UPPS memiliki salah satu karakter di antara kepemimpinan operasional, organisasi, dan publik."},{"span":2,"text":"Tidak ada skor kurang dari 2."}]
       },
       {
@@ -925,12 +972,7 @@
         "p0": "Tidak ada Skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 9,
@@ -944,12 +986,7 @@
         "p0": "Tidak ada Skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 10,
@@ -963,12 +1000,7 @@
         "p0": "",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "formula": "RK = ((a x N1) + (b x N2) + (c x N3)) / NDTPS          Faktor: a = 3, b = 1, c = 2\nN1 = Jumlah kerjasama pendidikan.\nN2 = Jumlah kerjasama penelitian.\nN3 = Jumlah kerjasama PkM.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.",
         "segments": [{"span":1,"text":"Jika RK ≥ 4,\nmaka A = 4."},{"span":4,"text":"Jika RK < 4,\nmaka A = RK."}]
       },
@@ -984,12 +1016,7 @@
         "p0": "",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "formula": "NI = Jumlah kerjasama tingkat internasional.          Faktor: a = 2, b = 6, c = 8\nNN = Jumlah kerjasama tingkat nasional.\nNW = Jumlah kerjasama tingkat wilayah/lokal.\nA=NI/a; B=NN/b; C=NW/c\nJika NI ≥ a dan NN < b, maka NI = a\nJika NI < a dan NN ≥ b, maka NN = b\nJika NW ≥ c, maka NW = c",
         "segments": [{"span":1,"text":"Jika NI > a dan NN > b,\nMaka Skor = 4"},{"span":4,"text":"Jika 0 < NI ≤ a atau 0 < NN ≤ b atau 0 < NW ≤ c,\nmaka Skor = 3.75 x ((A+B+(C/2))-(AxB)-((AxC)/2)-((BxC)/2)+((AxBxC)/2))"}]
       },
@@ -1005,12 +1032,7 @@
         "p0": "UPPS tidak menetapkan indikator kinerja tambahan.\n\nTidak ada Skor kurang dari 2.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"UPPS menetapkan indikator kinerja tambahan berdasarkan standar pendidikan tinggi yang ditetapkan perguruan tinggi. Indikator kinerja tambahan mencakup kriteria 2 s.d. 9 serta menunjukkan daya saing UPPS dan program studi di tingkat internasional. Data indikator kinerja tambahan telah diukur, dimonitor, dikaji, dan dianalisis untuk perbaikan berkelanjutan."},{"span":1,"text":"UPPS menetapkan indikator kinerja tambahan berdasarkan standar pendidikan tinggi yang ditetapkan perguruan tinggi. Indikator kinerja tambahan mencakup sebagian kriteria serta menunjukkan daya saing UPPS dan program studi di tingkat nasional. Data indikator kinerja tambahan telah diukur, dimonitor, dikaji, dan dianalisis untuk perbaikan berkelanjutan."},{"span":1,"text":"UPPS tidak menetapkan indikator kinerja tambahan."},{"span":2,"text":"Tidak ada Skor\nkurang dari 2."}]
       },
       {
@@ -1025,12 +1047,7 @@
         "p0": "UPPS tidak memiliki laporan pencapaian kinerja.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   },
@@ -1049,12 +1066,7 @@
         "p0": "Jika mahasiswa baru diterima tanpa seleksi,\nmaka A = 0.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1068,12 +1080,7 @@
         "p0": "",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika Rasio ≥ 4, maka B = 4."},{"span":4,"text":"Jika Rasio < 4, maka B = (4 x Rasio) / 4."}]
       },
       {
@@ -1088,12 +1095,7 @@
         "p0": "UPPS tidak melakukan upaya untuk meningkatkan animo calon mahasiswa dalam 3 tahun terakhir.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1107,12 +1109,7 @@
         "p0": "Tidak ada skor kurang dari 2.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PMA ≥ 1%,\nmaka B = 4."},{"span":2,"text":"Jika PMA < 1%,\nmaka B = 2 + (200 x PMA)."},{"span":2,"text":"Tidak ada skor\nkurang dari 2."}]
       },
       {
@@ -1127,12 +1124,7 @@
         "p0": "Tidak memiliki layanan kemahasiswaan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1146,12 +1138,7 @@
         "p0": "Tidak memiliki layanan kemahasiswaan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   },
@@ -1170,12 +1157,7 @@
         "p0": "Jika NDTPS < 5, maka Skor = 0.\n\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nNDTT = Jumlah dosen tidak tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nNDT = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nPDTT = (NDTT / (NDT + NDTT)) x 100%\nA = ((NDTPS – 5)/7)\nB = (40%-PDTT)/40%, Jika PDTT ≤ 40%\nB = (40%-PDTT)/30%, Jika 10% < PDTT ≤ 40%",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika NDTPS ≥ 12 dan PDTT ≤ 10%,\nMaka Skor = 4."},{"span":2,"text":"Jika 5 ≤ NDTPS < 12 dan PDTT ≤ 40%,\nmaka Skor = 2 + 2 (A x B)\nJika NDTPS ≥ 12 dan 10% < PDTT ≤ 40%,\nMaka Skor = 2 + (2 x B)"},{"span":1,"text":"Jika NDTPS ≥ 5 dan PDTT > 40%,\nMaka Skor = 1."},{"span":1,"text":"Jika NDTPS < 5,\nMaka Skor = 0."}],
         "formula": "NDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nNDTT = Jumlah dosen tidak tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nNDT = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nPDTT = (NDTT / (NDT + NDTT)) x 100%\nA = ((NDTPS – 5)/7)\nB = (40%-PDTT)/40%, Jika PDTT ≤ 40%\nB = (40%-PDTT)/30%, Jika 10% < PDTT ≤ 40%"
       },
@@ -1191,12 +1173,7 @@
         "p0": "Tidak ada Skor kurang dari 2.\n\nNDS3 = Jumlah DTPS yang berpendidikan tertinggi Doktor/Doktor Terapan\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nPDS3 = (NDS3 / NDTPS) x 100%",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PDS3 ≥ 15%,\nmaka Skor = 4."},{"span":2,"text":"Jika PDS3 < 15%,\nmaka Skor = 2 + ((2 x PDS3) / 15%)."},{"span":2,"text":"Tidak ada Skor kurang dari 2."}],
         "formula": "NDS3 = Jumlah DTPS yang berpendidikan tertinggi Doktor/Doktor Terapan.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nPDS3 = (NDS3 / NDTPS) x 100%"
       },
@@ -1212,12 +1189,7 @@
         "p0": "Tidak ada Skor kurang dari 1.\n\nNDSK = Jumlah DTPS yang memiliki sertifikat kompetensi/profesi/industri.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nPDSK = (NDSK / NDTPS) x 100%",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PDSK ≥ 50%,\nmaka Skor = 4."},{"span":2,"text":"Jika PDSK < 50%,\nmaka Skor = 1 + (6 x PDSK)."},{"span":2,"text":"Tidak ada Skor kurang dari 1."}],
         "formula": "NDSK = Jumlah DTPS yang memiliki sertifikat kompetensi/profesi/industri.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nPDSK = (NDSK / NDTPS) x 100%"
       },
@@ -1233,12 +1205,7 @@
         "p0": "Tidak ada Skor kurang dari 2.\n\nNDGB = Jumlah DTPS yang memiliki jabatan akademik Guru Besar.\nNDLK = Jumlah DTPS yang memiliki jabatan akademik Lektor Kepala.\nNDL = Jumlah DTPS yang memiliki jabatan akademik Lektor.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nPGBLKL = ((NDGB + NDLK + NDL) / NDTPS) x 100%",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PGBLKL ≥ 50%,\nmaka Skor = 4."},{"span":2,"text":"Jika PGBLKL < 50%,\nmaka Skor = 2 + ((20 x PGBLKL) / 5)."},{"span":2,"text":"Tidak ada Skor kurang dari 2."}],
         "formula": "NDGB = Jumlah DTPS yang memiliki jabatan akademik Guru Besar.\nNDLK = Jumlah DTPS yang memiliki jabatan akademik Lektor Kepala.\nNDL = Jumlah DTPS yang memiliki jabatan akademik Lektor.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nPGBLKL = ((NDGB + NDLK + NDL) / NDTPS) x 100%"
       },
@@ -1254,12 +1221,7 @@
         "p0": "Jika RMD > 35, maka Skor = 0.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika 15 ≤ RMD ≤ 25, maka Skor = 4."},{"span":3,"text":"Jika RMD < 15, maka Skor = (4 x RMD) / 15.\nJika 25 < RMD ≤ 35, maka Skor = (70 - (2 x RMD)) / 5."},{"span":1,"text":"Jika RMD > 35, maka Skor = 0."}],
         "formula": "NM = Jumlah mahasiswa pada saat TS.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nRMD = NM / NDTPS"
       },
@@ -1275,12 +1237,7 @@
         "p0": "Jika RDPU > 10, maka Skor = 0.\n\nTidak ada skor antara 0 dan 2.\n\nRDPU = Rata-rata jumlah bimbingan sebagai pembimbing utama di seluruh program/semester.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RDPU ≤ 6,\nmaka Skor = 4."},{"span":2,"text":"Jika 6 < RDPU ≤ 10,\nmaka Skor = 7 - (RDPU / 2)."},{"span":1,"text":"Tidak ada skor\nantara 0 dan 2."},{"span":1,"text":"Jika RDPU > 10,\nmaka Skor = 0."}],
         "formula": "RDPU = Rata-rata jumlah bimbingan sebagai pembimbing utama di seluruh program/semester."
       },
@@ -1296,12 +1253,7 @@
         "p0": "Jika EWMP < 12 atau EWMP > 16, maka Skor = 0.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika EWMP = 14,\nmaka Skor = 4."},{"span":3,"text":"Jika 12 ≤ EWMP < 14 Maka Skor = ((3 x EWMP)-34)/2.\n\nJika 14 < EWMP ≤ 16 Maka Skor = (50- (3 x EWMP))/2."},{"span":1,"text":"Jika EWMP < 12 atau EWMP > 16,\nmaka Skor = 0."}]
       },
       {
@@ -1316,12 +1268,7 @@
         "p0": "Jika PDTT > 60%, maka Skor = 0.\n\nNDTT = Jumlah dosen tidak tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nNDT = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nPDTT = (NDTT / (NDT + NDTT)) x 100%",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PDTT = 0% dan NDTPS ≥ 5,\nMaka Skor = 4."},{"span":2,"text":"Jika 0% < PDTT ≤ 40% dan NDTPS ≥ 5,\nMaka Skor = 4 – (5 x PDTT)."},{"span":1,"text":"Jika 40% < PDTT ≤ 60% dan NDTPS ≥ 5,\nMaka Skor = 1."},{"span":1,"text":"Jika PDTT > 60%,\nmaka Skor = 0."}],
         "formula": "NDTT = Jumlah dosen tidak tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nNDT = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nPDTT = (NDTT / (NDT + NDTT)) x 100%"
       },
@@ -1337,12 +1284,7 @@
         "p0": "Tidak ada skor kurang dari 2.\n\nMKKI = Jumlah mata kuliah kompetensi yang diampu oleh dosen industri/praktisi.\nMKK = Jumlah mata kuliah kompetensi.\nPMKI = (MKKI / MKK) x 100%",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PMKI ≥ 20%,\nmaka Skor = 4."},{"span":2,"text":"Jika PMKI < 20%,\nmaka Skor = 2 + (10 x PMKI)."},{"span":2,"text":"Tidak ada skor\nkurang dari 2."}],
         "formula": "MKKI = Jumlah mata kuliah kompetensi yang diampu oleh dosen industri/praktisi.\nMKK = Jumlah mata kuliah kompetensi.\nPMKI = (MKKI / MKK) x 100%"
       },
@@ -1358,12 +1300,7 @@
         "p0": "Tidak ada Skor kurang dari 2.\n\nRRD = NRD / NDTPS\nNRD = Jumlah pengakuan atas prestasi/kinerja DTPS yang relevan dengan bidang keahlian dalam 3 tahun terakhir.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RRD ≥ 0,5,\nmaka Skor = 4."},{"span":2,"text":"Jika RRD < 0,5,\nmaka Skor = 2 + (4 x RRD)."},{"span":2,"text":"Tidak ada Skor\nkurang dari 2."}],
         "formula": "Pengakuan/rekognisi atas kepakaran/prestasi/kinerja DTPS dapat berupa:\na) menjadi visiting lecturer atau visiting scholar di program studi/perguruan tinggi terakreditasi A/Unggul atau program studi/perguruan tinggi internasional bereputasi.\nb) menjadi keynote speaker/invited speaker pada pertemuan ilmiah tingkat nasional/internasional.\nc) menjadi editor atau mitra bestari pada jurnal nasional terakreditasi/jurnal internasional bereputasi di bidang yang sesuai dengan bidang program studi.\nd) menjadi staf ahli/narasumber di lembaga tingkat wilayah/nasional/internasional pada bidang yang sesuai dengan bidang program studi (untuk pengusul dari program studi pada program Sarjana/Magister/Doktor), atau menjadi tenaga ahli/konsultan di lembaga/industri tingkat wilayah/nasional/internasional pada bidang yang sesuai dengan bidang program studi (untuk pengusul dari program studi pada program Diploma Tiga/Sarjana Terapan/Magister Terapan/Doktor Terapan).\ne) mendapat penghargaan atas prestasi dan kinerja di tingkat wilayah/nasional/internasional.\n\nRRD = NRD / NDTPS\nNRD = Jumlah pengakuan atas prestasi/kinerja DTPS yang relevan dengan bidang keahlian dalam 3 tahun terakhir.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi."
       },
@@ -1379,12 +1316,7 @@
         "p0": "RI = NI/3/NDTPS, RN = NN/3/NDTPS, RL = NL/3/NDTPS. Faktor: a = 0,05, b = 0,3, c = 1\nNI = Jumlah penelitian dengan sumber pembiayaan luar negeri dalam 3 tahun terakhir.\nNN = Jumlah penelitian dengan sumber pembiayaan dalam negeri dalam 3 tahun terakhir.\nNL = Jumlah penelitian dengan sumber pembiayaan PT/mandiri dalam 3 tahun terakhir.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nA=RI/a; B=RN/b; C=RL/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RL ≥ c, maka RL = c",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RI > a dan RN > b,\nmaka Skor = 4."},{"span":4,"text":"Jika 0 < RI ≤ a, atau 0 < RN ≤ b, atau 0 < RL ≤ c,\nmaka Skor = 3.75 x ((A+B+(C/2))-(AxB)-((AxC)/2)-((BxC)/2)+((AxBxC)/2))."}],
         "formula": "RI = NI/3/NDTPS, RN = NN/3/NDTPS, RL = NL/3/NDTPS. Faktor: a = 0,05, b = 0,3, c = 1\nNI = Jumlah penelitian dengan sumber pembiayaan luar negeri dalam 3 tahun terakhir.\nNN = Jumlah penelitian dengan sumber pembiayaan dalam negeri dalam 3 tahun terakhir.\nNL = Jumlah penelitian dengan sumber pembiayaan PT/mandiri dalam 3 tahun terakhir.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nA=RI/a; B=RN/b; C=RL/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RL ≥ c, maka RL = c"
       },
@@ -1400,12 +1332,7 @@
         "p0": "RI = NI/3/NDTPS, RN = NN/3/NDTPS, RL = NL/3/NDTPS. Faktor: a = 0,05, b = 0,3, c = 1\nNI = Jumlah PkM dengan sumber pembiayaan luar negeri dalam 3 tahun terakhir.\nNN = Jumlah PkM dengan sumber pembiayaan dalam negeri dalam 3 tahun terakhir.\nNL = Jumlah PkM dengan sumber pembiayaan PT/mandiri dalam 3 tahun terakhir.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nA=RI/a; B=RN/b; C=RL/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RL ≥ c, maka RL = c",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RI > a dan RN > b,\nmaka Skor = 4."},{"span":4,"text":"Jika 0 < RI ≤ a, atau 0 < RN ≤ b, atau 0 < RL ≤ c,\nmaka Skor = 3.75 x ((A+B+(C/2))-(AxB)-((AxC)/2)-((BxC)/2)+((AxBxC)/2))."}],
         "formula": "RI = NI/3/NDTPS, RN = NN/3/NDTPS, RL = NL/3/NDTPS. Faktor: a = 0,05, b = 0,3, c = 1\nNI = Jumlah PkM dengan sumber pembiayaan luar negeri dalam 3 tahun terakhir.\nNN = Jumlah PkM dengan sumber pembiayaan dalam negeri dalam 3 tahun terakhir.\nNL = Jumlah PkM dengan sumber pembiayaan PT/mandiri dalam 3 tahun terakhir.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nA=RI/a; B=RN/b; C=RL/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RL ≥ c, maka RL = c"
       },
@@ -1421,12 +1348,7 @@
         "p0": "RW = (NA1+NB1+NC1)/NDTPS, RN = (NA2+NA3+NB2+NC2)/NDTPS, RI = (NA4+NB3+NC3)/NDTPS. Faktor: a=0,1, b=1, c=2\nNA1-NA4 = Jumlah publikasi jurnal (nasional tidak terakreditasi/terakreditasi/internasional/internasional bereputasi).\nNB1-NB3 = Jumlah publikasi seminar (wilayah/nasional/internasional).\nNC1-NC3 = Jumlah pagelaran/pameran/presentasi (wilayah/nasional/internasional).\nNDTPS = Jumlah dosen tetap sesuai kompetensi inti prodi.\nA=RI/a; B=RN/b; C=RW/c",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RI > a dan RN > b,\nmaka Skor = 4."},{"span":4,"text":"Jika 0 < RI ≤ a, atau 0 < RN ≤ b, atau 0 < RW ≤ c,\nmaka Skor = 3.75 x ((A+B+(C/2))-(AxB)-((AxC)/2)-((BxC)/2)+((AxBxC)/2))."}],
         "formula": "RW = (NA1 + NB1 + NC1) / NDTPS, RN = (NA2 + NA3 + NB2 + NC2) / NDTPS, RI = (NA4 + NB3 + NC3) / NDTPS. Faktor: a = 0,1, b = 1, c = 2\nNA1 = Jumlah publikasi di jurnal nasional tidak terakreditasi.\nNA2 = Jumlah publikasi di jurnal nasional terakreditasi.\nNA3 = Jumlah publikasi di jurnal internasional.\nNA4 = Jumlah publikasi di jurnal internasional bereputasi.\nNB1 = Jumlah publikasi di seminar wilayah/lokal/PT.\nNB2 = Jumlah publikasi di seminar nasional.\nNB3 = Jumlah publikasi di seminar internasional.\nNC1 = Jumlah pagelaran/pameran/presentasi dalam forum di tingkat wilayah.\nNC2 = Jumlah pagelaran/pameran/presentasi dalam forum di tingkat nasional.\nNC3 = Jumlah pagelaran/pameran/presentasi dalam forum di tingkat internasional.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nA=RI/a; B=RN/b; C=RW/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RW ≥ c, maka RW = c"
       },
@@ -1442,12 +1364,7 @@
         "p0": "Tidak ada Skor kurang dari 2.\n\nRS = NAS / NDTPS\nNAS = jumlah artikel yang disitasi.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RS ≥ 0,5,\nmaka Skor = 4."},{"span":2,"text":"Jika RS < 0,5,\nmaka Skor = 2 + (4 x RS)."},{"span":2,"text":"Tidak ada Skor\nkurang dari 2."}],
         "formula": "RS = NAS / NDTPS\nNAS = jumlah artikel yang disitasi.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi."
       },
@@ -1463,12 +1380,7 @@
         "p0": "Tidak ada Skor kurang dari 2.\n\nRS = NAPJ / NDTPS\nNAPJ = Jumlah produk/jasa yang diadopsi oleh industri/masyarakat dalam 3 tahun terakhir.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RS ≥ 1,\nmaka Skor = 4."},{"span":2,"text":"Jika RS < 1,\nmaka Skor = 2 + (2 x RS)."},{"span":2,"text":"Tidak ada Skor\nkurang dari 2."}],
         "formula": "RS = NAPJ / NDTPS\nNAPJ = Jumlah produk/jasa yang diadopsi oleh industri/masyarakat dalam 3 tahun terakhir.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi."
       },
@@ -1484,12 +1396,7 @@
         "p0": "Tidak ada Skor kurang dari 2.\n\nRLP = (2 x (NA+NB+NC)+ND) / NDTPS\nNA = Jumlah luaran yang mendapat pengakuan HKI (Paten, Paten Sederhana).\nNB = Jumlah luaran yang mendapat pengakuan HKI (Hak Cipta, Desain Produk Industri, Desain Tata Letak Sirkuit Terpadu, dll.).\nNC = Jumlah luaran dalam bentuk Teknologi Tepat Guna, Produk (Terstandarisasi, Tersertifikasi).\nND = Jumlah luaran yang diterbitkan dalam bentuk Buku ber-ISBN, Book Chapter.\nNDTPS = Jumlah dosen tetap sesuai kompetensi inti prodi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RLP ≥ 1,\nmaka Skor = 4."},{"span":2,"text":"Jika RLP < 1,\nmaka Skor = 2 + (2 x RLP)."},{"span":2,"text":"Tidak ada Skor\nkurang dari 2."}],
         "formula": "RLP = (2 x (NA + NB + NC) + ND) / NDTPS\nNA = Jumlah luaran penelitian/PkM yang mendapat pengakuan HKI (Paten, Paten Sederhana)\nNB = Jumlah luaran penelitian/PkM yang mendapat pengakuan HKI (Hak Cipta, Desain Produk Industri, Desain Tata Letak Sirkuit Terpadu, dll.)\nNC = Jumlah luaran penelitian/PkM dalam bentuk Teknologi Tepat Guna, Produk (Produk Terstandarisasi, Produk Tersertifikasi)\nND = Jumlah luaran penelitian/PkM yang diterbitkan dalam bentuk Buku ber-ISBN, Book Chapter.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi."
       },
@@ -1505,12 +1412,7 @@
         "p0": "Perguruan tinggi dan/atau UPPS tidak memiliki rencana pengembangan SDM.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 33,
@@ -1524,12 +1426,7 @@
         "p0": "UPPS memiliki tenaga kependidikan yang tidak memenuhi tingkat kecukupan dan kualifikasi berdasarkan kebutuhan layanan program studi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1543,12 +1440,7 @@
         "p0": "UPPS tidak memiliki laboran.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   },
@@ -1567,12 +1459,7 @@
         "p0": "DOP = Rata-rata dana operasional pendidikan/mahasiswa/tahun dalam 3 tahun terakhir (dalam rupiah penuh).",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika DOP ≥ 20.000.000,\nmaka Skor = 4."},{"span":4,"text":"Jika DOP < 20.000.000,\nmaka Skor = DOP / 5.000.000."}],
         "formula": "DOP = Rata-rata dana operasional pendidikan/mahasiswa/tahun dalam 3 tahun terakhir (dalam rupiah penuh)."
       },
@@ -1588,12 +1475,7 @@
         "p0": "DPD = Rata-rata dana penelitian DTPS/tahun dalam 3 tahun terakhir (dalam rupiah penuh).",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika DPD ≥ 10.000.000,\nmaka Skor = 4."},{"span":4,"text":"Jika DPD < 10.000.000,\nmaka Skor = (2 x DPD) / 5.000.000."}],
         "formula": "DPD = Rata-rata dana penelitian DTPS/tahun dalam 3 tahun terakhir (dalam rupiah penuh)."
       },
@@ -1609,12 +1491,7 @@
         "p0": "DPkMD = Rata-rata dana PkM DTPS/tahun dalam 3 tahun terakhir (dalam rupiah penuh).",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika DPkMD ≥ 5.000.000,\nmaka Skor = 4."},{"span":4,"text":"Jika DPkMD < 5.000.000,\nmaka Skor = (4 x DPkMD) / 5.000.000."}],
         "formula": "DPkMD = Rata-rata dana PkM DTPS/tahun dalam 3 tahun terakhir (dalam rupiah penuh)."
       },
@@ -1630,12 +1507,7 @@
         "p0": "Tidak ada realisasi untuk investasi SDM, sarana maupun prasarana.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 38,
@@ -1649,12 +1521,7 @@
         "p0": "Dana tidak mencukupi untuk keperluan operasional.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 39,
@@ -1668,12 +1535,7 @@
         "p0": "UPPS tidak memiliki sarana dan prasarana.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   },
@@ -1692,12 +1554,7 @@
         "p0": "Evaluasi dan pemutakhiran kurikulum dilakukan oleh dosen program studi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1711,12 +1568,7 @@
         "p0": "Capaian pembelajaran tidak diturunkan dari profil lulusan dan tidak memenuhi level KKNI.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1730,12 +1582,7 @@
         "p0": "Tidak ada Skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 41,
@@ -1749,12 +1596,7 @@
         "p0": "Tidak ada Skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 42,
@@ -1768,12 +1610,7 @@
         "p0": "Tidak memiliki dokumen RPS.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1787,12 +1624,7 @@
         "p0": "Isi materi pembelajaran tidak sesuai dengan capaian pembelajaran lulusan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 43,
@@ -1806,12 +1638,7 @@
         "p0": "Pelaksanaan pembelajaran tidak berlangsung dalam bentuk interaksi antara dosen dan mahasiswa.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1825,12 +1652,7 @@
         "p0": "Tidak memiliki bukti sahih adanya sistem dan pelaksanaan pemantauan proses pembelajaran.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1844,12 +1666,7 @@
         "p0": "Tidak ada Skor kurang dari 2.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Terdapat bukti sahih tentang pemenuhan SN Dikti Penelitian pada proses pembelajaran serta pemenuhan SN Dikti Penelitian pada proses pembelajaran terkait penelitian."},{"span":1,"text":"Tidak ada Skor antara 2 dan 4."},{"span":1,"text":"Terdapat bukti sahih tentang pemenuhan SN Dikti Penelitian pada proses pembelajaran namun tidak memenuhi SN Dikti Penelitian pada proses pembelajaran terkait penelitian."},{"span":2,"text":"Tidak ada Skor kurang dari 2."}]
       },
       {
@@ -1864,12 +1681,7 @@
         "p0": "Tidak ada Skor kurang dari 2.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Terdapat bukti sahih tentang pemenuhan SN Dikti PkM pada proses pembelajaran serta pemenuhan SN Dikti PkM pada proses pembelajaran terkait PkM."},{"span":1,"text":"Tidak ada Skor antara 2 dan 4."},{"span":1,"text":"Terdapat bukti sahih tentang pemenuhan SN Dikti PkM pada proses pembelajaran namun tidak memenuhi SN Dikti PkM pada proses pembelajaran terkait PkM."},{"span":2,"text":"Tidak ada Skor kurang dari 2."}]
       },
       {
@@ -1884,12 +1696,7 @@
         "p0": "Tidak terdapat bukti sahih yang menunjukkan metode pembelajaran yang dilaksanakan sesuai dengan capaian pembelajaran yang direncanakan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 44,
@@ -1903,12 +1710,7 @@
         "p0": "JP = Jam pembelajaran praktikum, praktik studio, praktik bengkel, atau praktik lapangan (termasuk KKN).\nJB = Jam pembelajaran total selama masa pendidikan.\nPJP = (JP / JB) x 100%",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PJP ≥ 30%,\nmaka Skor = 4."},{"span":4,"text":"Jika PJP < 30%,\nmaka Skor = (40 x PJP) / 3."}],
         "formula": "JP = Jam pembelajaran praktikum, praktik studio, praktik bengkel, atau praktik lapangan (termasuk KKN).\nJB = Jam pembelajaran total selama masa pendidikan.\nPJP = (JP / JB) x 100%"
       },
@@ -1924,12 +1726,7 @@
         "p0": "UPPS tidak melaksanakan monitoring dan evaluasi proses pembelajaran mencakup karakteristik, perencanaan, pelaksanaan, proses pembelajaran dan beban belajar mahasiswa.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 46,
@@ -1943,12 +1740,7 @@
         "p0": "Tidak terdapat bukti sahih tentang dipenuhinya 5 prinsip penilaian.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1962,12 +1754,7 @@
         "p0": "Tidak terdapat bukti sahih yang menunjukkan kesesuaian teknik dan instrumen penilaian terhadap capaian pembelajaran.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": null,
@@ -1981,12 +1768,7 @@
         "p0": "Tidak ada Skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 47,
@@ -2000,12 +1782,7 @@
         "p0": "Tidak ada Skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 48,
@@ -2019,12 +1796,7 @@
         "p0": "Tidak menyelenggarakan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 49,
@@ -2038,12 +1810,7 @@
         "p0": "Tidak ada Skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 50,
@@ -2057,12 +1824,7 @@
         "p0": "Tidak ada skor kurang dari 2.\n\nNMKI = Jumlah mata kuliah yang dikembangkan berdasarkan hasil penelitian/PkM DTPS dalam 3 tahun terakhir.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"NMKI > 3"},{"span":1,"text":"NMKI = 2 .. 3"},{"span":1,"text":"NMKI = 1"},{"span":2,"text":"Tidak ada skor\nkurang dari 2."}],
         "formula": "NMKI = Jumlah mata kuliah yang dikembangkan berdasarkan hasil penelitian/PkM DTPS dalam 3 tahun terakhir."
       },
@@ -2078,12 +1840,7 @@
         "p0": "Tidak ada Skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 52,
@@ -2097,12 +1854,7 @@
         "p0": "Jika TKM < 25%, maka Skor = 0.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"TKM ≥ 75%"},{"span":3,"text":"Jika 25% ≤ TKM < 75%,\nmaka Skor = (8 x TKM) - 2"},{"span":1,"text":"Jika TKM < 25%,\nmaka Skor = 0"}],
         "formula": "Tingkat kepuasan pengguna pada aspek:\nTKM1: Reliability; TKM2: Responsiveness; TKM3: Assurance; TKM4: Empathy; TKM5: Tangible.\n\nTingkat kepuasan mahasiswa pada aspek ke-i dihitung dengan rumus sebagai berikut:\nTKMi = (4 x ai) + (3 x bi) + (2 x ci) + di i = 1, 2, ..., 7\ndimana : ai = persentase “Sangat Baik”; bi = persentase “Baik”; ci = persentase “Cukup”; di = persentase “Kurang”.\n\nTKM = ΣTKMi / 5"
       },
@@ -2118,12 +1870,7 @@
         "p0": "Tidak dilakukan analisis terhadap hasil pengukuran kepuasan terhadap proses pembelajaran.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   },
@@ -2142,12 +1889,7 @@
         "p0": "UPPS tidak mempunyai peta jalan penelitian dosen dan mahasiswa.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 54,
@@ -2161,12 +1903,7 @@
         "p0": "Tidak ada Skor kurang dari 2.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PPDM ≥ 25%,\nmaka Skor = 4."},{"span":2,"text":"Jika PPDM < 25%,\nmaka Skor = 2 + (8 x PPDM)."},{"span":2,"text":"Tidak ada Skor\nkurang dari 2."}],
         "formula": "NPM = Jumlah judul penelitian DTPS yang dalam pelaksanaannya melibatkan mahasiswa program studi dalam 3 tahun terakhir.\nNPD = Jumlah judul penelitian DTPS dalam 3 tahun terakhir.\nPPDM = (NPM / NPD) x 100%"
       }
@@ -2187,12 +1924,7 @@
         "p0": "UPPS tidak mempunyai peta jalan PkM dosen dan mahasiswa.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 56,
@@ -2206,12 +1938,7 @@
         "p0": "Tidak ada Skor kurang dari 2.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PPkMDM ≥ 25%,\nmaka Skor = 4."},{"span":2,"text":"Jika PPkMDM < 25%,\nmaka Skor = 2 + (8 x PPDM)."},{"span":2,"text":"Tidak ada Skor\nkurang dari 2."}],
         "formula": "NPkMM = Jumlah judul PkM DTPS yang dalam pelaksanaannya melibatkan mahasiswa program studi dalam 3 tahun terakhir.\nNPkMD = Jumlah judul PkM DTPS dalam 3 tahun terakhir.\nPPkMDM = (NPkMM / NPkMD) x 100%"
       }
@@ -2232,12 +1959,7 @@
         "p0": "Tidak dilakukan analisis capaian pembelajaran lulusan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 58,
@@ -2251,12 +1973,7 @@
         "p0": "Tidak ada skor kurang dari 2.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RIPK ≥ 3,25,\nmaka Skor = 4."},{"span":2,"text":"Jika 2,00 ≤ RIPK < 3,25,\nmaka Skor = ((8 x RIPK) - 6) / 5."},{"span":2,"text":"Tidak ada skor\nkurang dari 2."}]
       },
       {
@@ -2271,12 +1988,7 @@
         "p0": "RI = NI / NM , RN = NN / NM , RW = NW / NM\nFaktor: a = 0,1% , b = 1% , c = 2%\nNI = Jumlah prestasi akademik internasional.\nNN = Jumlah prestasi akademik nasional.\nNW = Jumlah prestasi akademik wilayah/lokal.\nNM = Jumlah mahasiswa pada saat TS.\n\nA=RI/a; B=RN/b; C=RW/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RW ≥ c, maka RW = c",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RI > a dan RN > b,\nmaka Skor = 4."},{"span":4,"text":"Jika 0 < RI ≤ a, atau 0 < RN ≤ b, atau 0 < RW ≤ c,\nmaka Skor = 3.75 x ((A+B+(C/2))-(AxB)-((AxC)/2)-((BxC)/2)+((AxBxC)/2))."}],
         "formula": "RI = NI / NM , RN = NN / NM , RW = NW / NM\nFaktor: a = 0,1% , b = 1% , c = 2%\nNI = Jumlah prestasi akademik internasional.\nNN = Jumlah prestasi akademik nasional.\nNW = Jumlah prestasi akademik wilayah/lokal.\nNM = Jumlah mahasiswa pada saat TS.\n\nA=RI/a; B=RN/b; C=RW/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RW ≥ c, maka RW = c"
       },
@@ -2292,12 +2004,7 @@
         "p0": "RI = NI / NM , RN = NN / NM , RW = NW / NM\nFaktor: a = 0,2% , b = 2% , c = 4%\nNI = Jumlah prestasi nonakademik internasional.\nNN = Jumlah prestasi nonakademik nasional.\nNW = Jumlah prestasi nonakademik wilayah/lokal.\nNM = Jumlah mahasiswa pada saat TS.\n\nA=RI/a; B=RN/b; C=RW/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RW ≥ c, maka RW = c",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RI > a dan RN > b,\nmaka Skor = 4."},{"span":4,"text":"Jika 0 < RI ≤ a, atau 0 < RN ≤ b, atau 0 < RW ≤ c,\nmaka Skor = 3.75 x ((A+B+(C/2))-(AxB)-((AxC)/2)-((BxC)/2)+((AxBxC)/2))."}],
         "formula": "RI = NI / NM , RN = NN / NM , RW = NW / NM\nFaktor: a = 0,2% , b = 2% , c = 4%\nNI = Jumlah prestasi nonakademik internasional.\nNN = Jumlah prestasi nonakademik nasional.\nNW = Jumlah prestasi nonakademik wilayah/lokal.\nNM = Jumlah mahasiswa pada saat TS.\n\nA=RI/a; B=RN/b; C=RW/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RW ≥ c, maka RW = c"
       },
@@ -2313,12 +2020,7 @@
         "p0": "Jika MS ≤ 3, maka Skor = 0.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika 3,5 < MS ≤ 4,5,\nmaka Skor = 4."},{"span":3,"text":"Jika 4,5 < MS ≤ 7,\nmaka Skor = (56 - (8 x MS)) / 5."},{"span":1,"text":"Jika MS ≤ 3,\nmaka Skor = 0."}]
       },
       {
@@ -2333,12 +2035,7 @@
         "p0": "Tidak ada Skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PTW ≥ 70%,\nmaka Skor = 4."},{"span":3,"text":"Jika PTW < 70%,\nmaka Skor = 1 + ((30 x PTW) / 7)."},{"span":1,"text":"Tidak ada Skor\nkurang dari 1."}]
       },
       {
@@ -2353,12 +2050,7 @@
         "p0": "Jika MDO ≥ 45%, maka Skor = 0.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika MDO ≤ 6%,\nMaka Skor = 4."},{"span":3,"text":"Jika 6% < MDO < 45%,\nmaka Skor = [180 – (400 x MDO)] / 39."},{"span":1,"text":"Jika MDO ≥ 45%,\nMaka Skor = 0."}]
       },
       {
@@ -2373,12 +2065,7 @@
         "p0": "UPPS tidak melaksanakan tracer study.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 65,
@@ -2392,12 +2079,7 @@
         "p0": "WT > 6 bulan, maka Skor = 0.\n\nKetentuan persentase responden lulusan:\n- untuk program studi dengan jumlah lulusan dalam 3 tahun ≥ 300 orang, maka Prmin = 30%.\n- untuk program studi dengan jumlah lulusan < 300 orang, maka Prmin = 50% - ((NL/300) x 20%)\nJika persentase responden tidak memenuhi ketentuan, maka Skor akhir = (PJ / Prmin) x Skor.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika WT < 3 bulan,\nmaka Skor = 4."},{"span":3,"text":"Jika 3 ≤ WT ≤ 6,\nmaka Skor = (24 – (4 x WT)) / 3."},{"span":1,"text":"WT > 6 bulan,\nmaka Skor = 0."}],
         "formula": "Ketentuan persentase responden lulusan:\n- untuk program studi dengan jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) ≥ 300 orang, maka Prmin = 30%.\n- untuk program studi dengan jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) < 300 orang, maka Prmin = 50% - ((NL / 300) x 20%)\nJika persentase responden memenuhi ketentuan diatas, maka Skor akhir = Skor.\nJika persentase responden tidak memenuhi ketentuan diatas, maka berlaku penyesuaian sebagai berikut: Skor akhir = (PJ / Prmin) x Skor.\nNL = Jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2)\nNJ = Jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) yang terlacak\nPJ = Persentase lulusan yang terlacak = (NJ / NL) x 100%\nPrmin = Persentase responden minimum"
       },
@@ -2413,12 +2095,7 @@
         "p0": "Ketentuan persentase responden lulusan mengikuti aturan Prmin seperti pada indikator waktu tunggu; penyesuaian Skor akhir = (PJ / Prmin) x Skor jika responden tidak memenuhi ketentuan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika PBS ≥ 60%,\nmaka Skor = 4."},{"span":4,"text":"Jika PBS < 60%,\nmaka Skor = (20 x PBS) / 3."}],
         "formula": "Ketentuan persentase responden lulusan:\n- untuk program studi dengan jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) ≥ 300 orang, maka Prmin = 30%.\n- untuk program studi dengan jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) < 300 orang, maka Prmin = 50% - ((NL / 300) x 20%)\nJika persentase responden memenuhi ketentuan diatas, maka Skor akhir = Skor.\nJika persentase responden tidak memenuhi ketentuan diatas, maka berlaku penyesuaian sebagai berikut: Skor akhir = (PJ / Prmin) x Skor.\nNL = Jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2)\nNJ = Jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) yang terlacak\nPJ = Persentase lulusan yang terlacak = (NJ / NL) x 100%\nPrmin = Persentase responden minimum"
       },
@@ -2434,12 +2111,7 @@
         "p0": "RI=(NI/NL)x100%, RN=(NN/NL)x100%, RW=(NW/NL)x100%. Faktor: a=5%, b=20%, c=90%\nNI = lulusan bekerja di badan usaha multi nasional/internasional.\nNN = lulusan bekerja di badan usaha nasional atau berwirausaha berizin.\nNW = lulusan bekerja di badan usaha wilayah/lokal atau berwirausaha tidak berizin.\nNL = Jumlah lulusan. Ketentuan Prmin sama seperti indikator waktu tunggu.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RI > a dan RN > b,\nmaka Skor = 4."},{"span":4,"text":"Jika 0 < RI ≤ a, atau 0 < RN ≤ b, atau 0 < RW ≤ c,\nmaka Skor = 3.75 x ((A+B+(C/2))-(AxB)-((AxC)/2)-((BxC)/2)+((AxBxC)/2))."}],
         "formula": "RI = (NI / NL) x 100% , RN = (NN / NL) x 100% , RW = (NW / NL) x 100%\nFaktor: a = 5% , b = 20% , c = 90%.\nNI = Jumlah lulusan yang bekerja di badan usaha tingkat multi nasional/internasional.\nNN = Jumlah lulusan yang bekerja di badan usaha tingkat nasional atau berwirausaha yang berizin.\nNW = Jumlah lulusan yang bekerja di badan usaha tingkat wilayah/lokal atau berwirausaha tidak berizin.\nNL = Jumlah lulusan.\nA = RI/a; B = RN/b; C = RW/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RW ≥ c, maka RW = c\n[[GARIS]]\nKetentuan persentase responden lulusan:\n- untuk program studi dengan jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) ≥ 300 orang, maka Prmin = 30%.\n- untuk program studi dengan jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) < 300 orang, maka Prmin = 50% - ((NL / 300) x 20%)\nJika persentase responden memenuhi ketentuan diatas, maka Skor akhir = Skor.\nJika persentase responden tidak memenuhi ketentuan diatas, maka berlaku penyesuaian sebagai berikut: Skor akhir = (PJ / Prmin) x Skor.\nNL = Jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2)\nNJ = Jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) yang bekerja/berwirausaha\nPJ = Persentase lulusan yang terlacak = (NJ / NL) x 100%\nPrmin = Persentase responden minimum"
       },
@@ -2455,12 +2127,7 @@
         "p0": "Ketentuan persentase responden pengguna lulusan mengikuti aturan Prmin seperti indikator waktu tunggu; penyesuaian Skor akhir = (PJ/Prmin) x Skor jika responden tidak memenuhi ketentuan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":5,"text":"Skor = ΣTKi / 7"}],
         "formula": "Tingkat kepuasan aspek ke-i dihitung dengan rumus sebagai berikut:\nTKi = (4 x ai) + (3 x bi) + (2 x ci) + di  i = 1, 2, ..., 7\nai = persentase “sangat baik”.\nbi = persentase “baik”.\nci = persentase “cukup”.\ndi = persentase “kurang”.\n[[GARIS]]\nKetentuan persentase responden pengguna lulusan:\n- untuk program studi dengan jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) ≥ 300 orang, maka Prmin = 30%.\n- untuk program studi dengan jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2) < 300 orang, maka Prmin = 50% - ((NL / 300) x 20%)\nJika persentase responden memenuhi ketentuan diatas, maka Skor akhir = Skor.\nJika persentase responden tidak memenuhi ketentuan diatas, maka berlaku penyesuaian sebagai berikut: Skor akhir = (PJ / Prmin) x Skor.\nNL = Jumlah lulusan dalam 3 tahun (TS-4 s.d. TS-2)\nNJ = Jumlah pengguna lulusan yang memberi tanggapan atas studi pelacakan lulusan dalam 3 tahun (TS-4 s.d. TS-2)\nPJ = Persentase pengguna lulusan yang memberi tanggapan = (NJ / NL) x 100%\nPrmin = Persentase responden minimum"
       },
@@ -2476,12 +2143,7 @@
         "p0": "RL=((NA1+NB1+NC1)/NM)x100%, RN=((NA2+NA3+NB2+NC2)/NM)x100%, RI=((NA4+NB3+NC3)/NM)x100%. Faktor: a=1%, b=10%, c=50%\nNA1-NA4 = publikasi jurnal (nasional tidak terakreditasi/terakreditasi/internasional/internasional bereputasi).\nNB1-NB3 = publikasi seminar (wilayah/nasional/internasional).\nNC1-NC3 = pagelaran/pameran/presentasi (wilayah/nasional/internasional).\nNM = Jumlah mahasiswa pada saat TS.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika RI > a dan RN > b,\nmaka Skor = 4."},{"span":4,"text":"Jika 0 < RI ≤ a, atau 0 < RN ≤ b, atau 0 < RL ≤ c,\nmaka Skor = 3.75 x ((A+B+(C/2))-(AxB)-((AxC)/2)-((BxC)/2)+((AxBxC)/2))."}],
         "formula": "RL = ((NA1 + NB1 + NC1) / NM) x 100% , RN = ((NA2 + NA3 + NB2 + NC2) / NM) x 100% , RI = ((NA4 + NB3 + NC3) / NM) x 100%\nFaktor: a = 1% , b = 10% , c = 50%\nNA1 = Jumlah publikasi mahasiswa di jurnal nasional tidak terakreditasi.\nNA2 = Jumlah publikasi mahasiswa di jurnal nasional terakreditasi.\nNA3 = Jumlah publikasi mahasiswa di jurnal internasional.\nNA4 = Jumlah publikasi mahasiswa di jurnal internasional bereputasi.\nNB1 = Jumlah publikasi mahasiswa di seminar wilayah/lokal/PT.\nNB2 = Jumlah publikasi mahasiswa di seminar nasional.\nNB3 = Jumlah publikasi mahasiswa di seminar internasional.\nNC1 = Jumlah pagelaran/pameran/presentasi mahasiswa dalam forum di tingkat wilayah.\nNC2 = Jumlah pagelaran/pameran/presentasi mahasiswa dalam forum di tingkat nasional.\nNC3 = Jumlah pagelaran/pameran/presentasi mahasiswa dalam forum di tingkat internasional.\nNM = Jumlah mahasiswa pada saat TS.\nA = RI/a; B = RN/b; C = RL/c\nJika RI ≥ a dan RN < b, maka RI = a\nJika RI < a dan RN ≥ b, maka RN = b\nJika RL ≥ c, maka RL = c"
       },
@@ -2497,12 +2159,7 @@
         "p0": "Tidak ada Skor kurang dari 2.\n\nNAPJ = Jumlah produk/jasa karya mahasiswa yang diadopsi oleh industri/masyarakat dalam 3 tahun terakhir.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika NAPJ ≥ 2,\nmaka Skor = 4."},{"span":1,"text":"Jika NAPJ = 1,\nmaka Skor = 3."},{"span":1,"text":"Jika NAPJ = 0,\nmaka Skor = 2."},{"span":2,"text":"Tidak ada Skor\nkurang dari 2."}],
         "formula": "NAPJ = Jumlah produk/jasa karya mahasiswa yang diadopsi oleh industri/masyarakat dalam 3 tahun terakhir."
       },
@@ -2518,12 +2175,7 @@
         "p0": "Tidak ada Skor kurang dari 2.\n\nNLP = 2 x (NA+NB+NC) + ND\nNA = luaran mahasiswa yang mendapat pengakuan HKI (Paten, Paten Sederhana).\nNB = luaran mahasiswa yang mendapat pengakuan HKI (Hak Cipta, Desain Produk Industri, Desain Tata Letak Sirkuit Terpadu, dll.).\nNC = luaran mahasiswa dalam bentuk Teknologi Tepat Guna, Produk (Terstandarisasi, Tersertifikasi).\nND = luaran mahasiswa yang diterbitkan dalam bentuk Buku ber-ISBN, Book Chapter.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ],
+        "datadukung": [],
         "segments": [{"span":1,"text":"Jika NLP ≥ 1,\nmaka Skor = 4."},{"span":2,"text":"Jika NLP < 1,\nmaka Skor = 2 + (2 x NLP)."},{"span":2,"text":"Tidak ada Skor kurang dari 2."}],
         "formula": "NLP = 2 x (NA+NB+NC) + ND\nNA = luaran mahasiswa yang mendapat pengakuan HKI (Paten, Paten Sederhana).\nNB = luaran mahasiswa yang mendapat pengakuan HKI (Hak Cipta, Desain Produk Industri, Desain Tata Letak Sirkuit Terpadu, dll.).\nNC = luaran mahasiswa dalam bentuk Teknologi Tepat Guna, Produk (Terstandarisasi, Tersertifikasi).\nND = luaran mahasiswa yang diterbitkan dalam bentuk Buku ber-ISBN, Book Chapter."
       }
@@ -2544,12 +2196,7 @@
         "p0": "UPPS tidak memilki dokumen.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 73,
@@ -2563,12 +2210,7 @@
         "p0": "Tidak ada skor di bawah 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 74,
@@ -2582,12 +2224,7 @@
         "p0": "Tidak ada skor kurang dari 1.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 75,
@@ -2601,12 +2238,7 @@
         "p0": "UPPS tidak melakukan pengukuran kepuasan layanan manajemen.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   },
@@ -2625,12 +2257,7 @@
         "p0": "UPPS tidak melakukan analisis untuk mengembangkan strategi.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 77,
@@ -2644,12 +2271,7 @@
         "p0": "UPPS tidak menetapkan tujuan strategis pengembangan.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       },
       {
         "no": 78,
@@ -2663,27 +2285,572 @@
         "p0": "UPPS tidak memiliki kebijakan dan upaya untuk menjamin keberlanjutan program.",
         "lkps": "LKPS",
         "lkpsLink": "",
-        "datadukung": [
-          { "nama": "1. Dokumen a", "link": "" },
-          { "nama": "2. Dokumen b", "link": "" },
-          { "nama": "3. Dokumen c", "link": "" },
-          { "nama": "dst….", "link": "" }
-        ]
+        "datadukung": []
       }
     ]
   }
 ]
 ;
 
-  // Untuk tahun 2028, sementara pakai data yang sama (silakan ganti dengan data baru jika ada)
+  // Tahun 2028 memakai matriks tersendiri, sesuai Lampiran 27 Peraturan LAM
+  // Teknik Nomor 6 Tahun 2025 - Instrumen Matriks Program Penilaian Sarjana
+  // Perpanjangan (APS-AV 2025 1.0), yang strukturnya berbeda dari matriks 2023.
+  const sections2028 = [
+  {
+    "title": "A. KRITERIA\nI. Diferensiasi Misi (Visi, Misi, Tujuan, dan Strategi)",
+    "items": [
+      {
+        "no": 1,
+        "sub": "Visi, Misi Tujuan dan Sasaran (Indikator Kinerja Utama)",
+        "kriteria": "Kekhasan VMTS",
+        "indikator": "Pernyataan VMTS yang unik dan spesifik sebagai identitas PT, UPPS, dan visi keilmuan program studi sebagai keunggulan kompetitif yang didukung dengan renstra dan kurikulum yang memadai.\n\nTabel 1 LKPS.",
+        "p4": "VMTS UPPS dan visi keilmuan prodi dengan mempertimbangkan:\n(1) Linearitas visi PT yang diturunkan ke VMTS UPPS sebagai identitas UPPS;\n(2) Kesesuaian VMTS UPPS dengan renstra;\n(3) Kesesuaian visi keilmuan program studi dengan kurikulum;\n(4) Tinjau ulang VMTS UPPS dan visi keilmuan prodi secara periodik.",
+        "p3": "VMTS UPPS dan visi keilmuan prodi dengan mempertimbangkan:\n(1) Linearitas visi PT yang diturunkan ke VMTS UPPS sebagai identitas UPPS;\n(2) Kesesuaian VMTS UPPS dengan renstra;\n(3) Kesesuaian visi keilmuan program studi dengan kurikulum.",
+        "p2": "VMTS UPPS dan visi keilmuan prodi dengan mempertimbangkan:\n(1) Linearitas visi PT yang diturunkan ke VMTS UPPS sebagai identitas UPPS;\n(2) Kesesuaian VMTS UPPS dengan renstra.",
+        "p1": "",
+        "p0": "Tidak ada skor kurang dari 2.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": [],
+        "segments": [
+          {
+            "span": 1,
+            "text": "VMTS UPPS dan visi keilmuan prodi dengan mempertimbangkan:\n(1) Linearitas visi PT yang diturunkan ke VMTS UPPS sebagai identitas UPPS;\n(2) Kesesuaian VMTS UPPS dengan renstra;\n(3) Kesesuaian visi keilmuan program studi dengan kurikulum;\n(4) Tinjau ulang VMTS UPPS dan visi keilmuan prodi secara periodik."
+          },
+          {
+            "span": 1,
+            "text": "VMTS UPPS dan visi keilmuan prodi dengan mempertimbangkan:\n(1) Linearitas visi PT yang diturunkan ke VMTS UPPS sebagai identitas UPPS;\n(2) Kesesuaian VMTS UPPS dengan renstra;\n(3) Kesesuaian visi keilmuan program studi dengan kurikulum."
+          },
+          {
+            "span": 1,
+            "text": "VMTS UPPS dan visi keilmuan prodi dengan mempertimbangkan:\n(1) Linearitas visi PT yang diturunkan ke VMTS UPPS sebagai identitas UPPS;\n(2) Kesesuaian VMTS UPPS dengan renstra."
+          },
+          {
+            "span": 2,
+            "text": "Tidak ada skor kurang dari 2."
+          }
+        ]
+      },
+      {
+        "no": 2,
+        "sub": "Visi, Misi Tujuan dan Sasaran (Indikator Kinerja Utama)",
+        "kriteria": "Mekanisme penyusunan VMTS",
+        "indikator": "Mekanisme dan keterlibatan pemangku kepentingan dalam penyusunan VMTS UPPS dan tujuan utama yang ingin dicapai dalam penyusunan visi keilmuan program studi dengan mempertimbangkan kebutuhan masyarakat dan tantangan global.",
+        "p4": "Mekanisme dalam penyusunan dan penetapan VMTS dengan mempertimbangkan aspek:\n(1) Keterlibatan pemangku kepentingan internal yang terdiri dari dosen, mahasiswa, dan tenaga kependidikan;\n(2) Pemangku kepentingan eksternal yang terdiri dari lulusan, pengguna lulusan, dan pakar.",
+        "p3": "Mekanisme dalam penyusunan dan penetapan VMTS dengan mempertimbangkan aspek:\n(1) Keterlibatan pemangku kepentingan internal yang terdiri dari dosen, mahasiswa, dan tenaga kependidikan;\n(2) Pemangku kepentingan eksternal yang terdiri dari lulusan dan pengguna lulusan.",
+        "p2": "Mekanisme dalam penyusunan dan penetapan VMTS dengan mempertimbangkan aspek:\n(1) Keterlibatan pemangku kepentingan internal yang terdiri dari dosen, mahasiswa, dan tenaga kependidikan;\n(2) Pemangku kepentingan eksternal yang terdiri dari lulusan.",
+        "p1": "Mekanisme dalam penyusunan dan penetapan VMTS dengan mempertimbangkan aspek:\n(1) Keterlibatan pemangku kepentingan internal yang terdiri dari dosen, mahasiswa, dan tenaga kependidikan;\n(2) Tidak melibatkan pemangku kepentingan eksternal.",
+        "p0": "Tidak ada skor kurang dari 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      }
+    ]
+  },
+  {
+    "title": "II. Akuntabilitas",
+    "items": [
+      {
+        "no": 3,
+        "sub": "Tata Pamong dan Tata Kelola (Indikator Kinerja Utama)",
+        "kriteria": "Sistem tata pamong\n\nSkor = (I + II) / 2",
+        "indikator": "I. Kelengkapan struktur organisasi dan kebijakan operasional yang berpedoman pada statuta Perguruan Tinggi yang digunakan.",
+        "p4": "Sistem tata pamong UPPS yang mencakup:\n(1) Tersedianya statuta Perguruan Tinggi yang mengatur struktur organisasi dan kebijakan operasional;\n(2) Tersedianya kewenangan dan tugas yang dijalankan secara efektif;\n(3) Bukti sahih pelaksanaan struktur organisasi dan kebijakan operasional;\n(4) Aras kewenangan organ pokok dijalankan secara efektif untuk mendukung perkembangan jangka panjang.",
+        "p3": "Sistem tata pamong UPPS yang mencakup:\n(1) Tersedianya statuta Perguruan Tinggi yang mengatur struktur organisasi dan kebijakan operasional;\n(2) Tersedianya kewenangan dan tugas yang dijalankan secara efektif;\n(3) Bukti sahih pelaksanaan struktur organisasi dan kebijakan operasional.",
+        "p2": "Sistem tata pamong UPPS yang mencakup:\n(1) Tersedianya statuta Perguruan Tinggi yang mengatur struktur organisasi dan kebijakan operasional;\n(2) Tersedianya kewenangan dan tugas yang dijalankan secara efektif.",
+        "p1": "Sistem tata pamong UPPS yang mencakup:\n(1) Tersedianya statuta Perguruan yang mengatur struktur organisasi dan kebijakan operasional;\n(2) Tersedianya kewenangan dan tugas namun belum dijalankan secara efektif.",
+        "p0": "Tidak ada skor kurang dari 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": null,
+        "sub": null,
+        "kriteria": "Komitmen pimpinan dan kemampuan manajerial",
+        "indikator": "II. Pimpinan UPPS memiliki komitmen pada:\n(1) Visi dan tujuan organisasi;\n(2) Integritas dan transparansi;\n(3) Pengembangan sumber daya.",
+        "p4": "Pimpinan UPPS memiliki komitmen pada butir (1), (2), dan (3).",
+        "p3": "Pimpinan UPPS memiliki komitmen pada butir (1) dan (2) atau (1) dan (3).",
+        "p2": "Pimpinan UPPS memiliki komitmen pada butir (1).",
+        "p1": "Pimpinan UPPS tidak memiliki komitmen.",
+        "p0": "Tidak ada skor kurang dari 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      }
+    ]
+  },
+  {
+    "title": "III. Relevansi Pendidikan, Penelitian, dan PkM\n3.1. Pendidikan",
+    "items": [
+      {
+        "no": 4,
+        "sub": null,
+        "kriteria": "Pemutakhiran kurikulum",
+        "indikator": "Keterlibatan pemangku kepentingan dalam proses evaluasi dan pemutakhiran kurikulum.",
+        "p4": "Evaluasi dan pemutakhiran kurikulum secara berkala tiap 4 s.d. 5 tahun yang melibatkan pemangku kepentingan internal dan eksternal, serta direview oleh pakar bidang ilmu program studi serta sesuai perkembangan iptek dan kebutuhan pengguna.",
+        "p3": "Evaluasi dan pemutakhiran kurikulum secara berkala tiap 4 s.d. 5 tahun yang melibatkan pemangku kepentingan internal dan eksternal, serta direview oleh pakar bidang ilmu namun belum menunjukkan perkembangan iptek.",
+        "p2": "Evaluasi dan pemutakhiran kurikulum secara berkala tiap 4 s.d. 5 tahun yang melibatkan pemangku kepentingan internal dan eksternal.",
+        "p1": "Evaluasi dan pemutakhiran kurikulum secara berkala tiap 4 s.d. 5 tahun yang melibatkan pemangku kepentingan internal.",
+        "p0": "Evaluasi dan pemutakhiran kurikulum secara berkala tiap 4 s.d. 5 tahun namun tidak melibatkan pemangku kepentingan.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": 5,
+        "sub": null,
+        "kriteria": "Profil lulusan dan CPL.\n\nSkor = (I + II) / 2",
+        "indikator": "I. Profil lulusan yang ditetapkan oleh Program Studi.",
+        "p4": "Program Studi menetapkan profil lulusan dengan mempertimbangkan visi UPPS dan visi keilmuan program studi, kebutuhan pengguna, sumber daya yang dimiliki, serta kepentingan lokal, nasional, dan global.",
+        "p3": "Program Studi menetapkan profil lulusan dengan mempertimbangkan visi UPPS dan visi keilmuan program studi, kebutuhan pengguna, sumber daya yang dimiliki, serta kepentingan lokal atau nasional.\n\nTabel 3.a.1. LKPS.",
+        "p2": "Program Studi menetapkan profil lulusan dengan mempertimbangkan visi UPPS dan visi keilmuan program studi, kebutuhan pengguna, serta sumber daya yang dimiliki.",
+        "p1": "Program Studi menetapkan profil lulusan dengan mempertimbangkan visi UPPS dan visi keilmuan program studi, serta kebutuhan pengguna.",
+        "p0": "Program Studi menetapkan profil lulusan dengan mempertimbangkan visi UPPS dan visi keilmuan program studi.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": null,
+        "sub": null,
+        "kriteria": "",
+        "indikator": "II. Kesesuaian Profil lulusan dengan capaian pembelajaran (CPL)",
+        "p4": "CPL diturunkan dari profil lulusan yang mencakup:\n(1) Kesesuaian dengan kebutuhan pengguna;\n(2) Mengikuti perkembangan ipteks dan industri;\n(3) Memiliki kompetensi dalam menghadapi persaingan global;\n(4) Dilakukan pengukuran CPL dan ditinjau secara rutin.",
+        "p3": "CPL diturunkan dari profil lulusan yang mencakup:\n(1) Kesesuaian dengan kebutuhan pengguna;\n(2) Mengikuti perkembangan ipteks dan industri;\n(3) Memiliki kompetensi dalam menghadapi persaingan global.",
+        "p2": "CPL diturunkan dari profil lulusan yang mencakup:\n(1) Kesesuaian dengan kebutuhan pengguna;\n(2) Mengikuti perkembangan ipteks dan industri.",
+        "p1": "CPL diturunkan dari profil lulusan hanya mencakup kesesuaian dengan kebutuhan pengguna.",
+        "p0": "Tidak ada skor kurang dari 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": [],
+        "segments": [
+          {
+            "span": 1,
+            "text": "CPL diturunkan dari profil lulusan yang mencakup:\n(1) Kesesuaian dengan kebutuhan pengguna;\n(2) Mengikuti perkembangan ipteks dan industri;\n(3) Memiliki kompetensi dalam menghadapi persaingan global;\n(4) Dilakukan pengukuran CPL dan ditinjau secara rutin."
+          },
+          {
+            "span": 1,
+            "text": "CPL diturunkan dari profil lulusan yang mencakup:\n(1) Kesesuaian dengan kebutuhan pengguna;\n(2) Mengikuti perkembangan ipteks dan industri;\n(3) Memiliki kompetensi dalam menghadapi persaingan global."
+          },
+          {
+            "span": 1,
+            "text": "CPL diturunkan dari profil lulusan yang mencakup:\n(1) Kesesuaian dengan kebutuhan pengguna;\n(2) Mengikuti perkembangan ipteks dan industri."
+          },
+          {
+            "span": 1,
+            "text": "CPL diturunkan dari profil lulusan hanya mencakup kesesuaian dengan kebutuhan pengguna."
+          },
+          {
+            "span": 1,
+            "text": "Tidak ada skor kurang dari 1."
+          }
+        ]
+      },
+      {
+        "no": 6,
+        "sub": null,
+        "kriteria": "Rencana Proses Pembelajaran (RPS)\n\nSkor = (I + (2 x II)) / 3",
+        "indikator": "I. Ketersediaan dan kelengkapan dokumen RPS yang terdiri dari:\n1. Nama program studi, nama dan kode mata kuliah, semester, sks, nama dosen pengampu;\n2. Capaian pembelajaran lulusan yang dibebankan pada capaian pembelajaran mata kuliah;\n3. Kemampuan akhir yang direncanakan pada tiap tahap pembelajaran untuk memenuhi capaian pembelajaran lulusan;\n4. Bahan kajian yang terkait dengan kemampuan yang akan dicapai;\n5. Metode pembelajaran;\n6. Waktu yang disediakan untuk mencapai kemampuan pada tiap tahap pembelajaran;\n7. Pengalaman belajar mahasiswa yang diwujudkan dalam deskripsi tugas yang harus dikerjakan oleh mahasiswa selama satu semester;\n8. Kriteria, indikator, dan bobot penilaian; dan\n9. Daftar referensi yang digunakan.\n\nTabel 3.a.1. LKPS.",
+        "p4": "Dokumen RPS mencakup sembilan (9) komponen yang dapat diakses oleh mahasiswa dan dilaksanakan secara konsisten.",
+        "p3": "Dokumen RPS mencakup sembilan (9) komponen yang dapat diakses oleh mahasiswa.",
+        "p2": "Dokumen RPS mencakup sembilan (9) komponen yang tidak dapat diakses oleh mahasiswa.",
+        "p1": "Kelengkapan RPS dan komponen belum terpenuhi.",
+        "p0": "Tidak ada RPS.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": null,
+        "sub": null,
+        "kriteria": "",
+        "indikator": "II. Proses tinjauan rutin RPS.",
+        "p4": "Proses tinjauan rutin terhadap RPS dilakukan secara berkala untuk memastikan relevansi, kesesuaian dengan CPL dan perkembangan keilmuan terbaru yang mencakup:\n(1) Analisis CPL;\n(2) Evaluasi kesesuaian materi dan metode pembelajaran;\n(3) Peninjauan metode penilaian;\n(4) Penyesuaian kurikulum dan pembaruan materi.",
+        "p3": "Proses tinjauan rutin terhadap RPS dilakukan secara berkala untuk memastikan relevansi, kesesuaian dengan CPL dan perkembangan keilmuan terbaru yang mencakup:\n(1) Analisis CPL;\n(2) Evaluasi kesesuaian materi dan metode pembelajaran;\n(3) Peninjauan metode penilaian.",
+        "p2": "Proses tinjauan rutin terhadap RPS dilakukan secara berkala untuk memastikan relevansi, kesesuaian dengan CPL dan perkembangan keilmuan terbaru yang mencakup:\n(1) Analisis CPL;\n(2) Evaluasi kesesuaian materi dan metode pembelajaran.",
+        "p1": "Proses tinjauan rutin terhadap RPS dilakukan secara berkala untuk memastikan relevansi, kesesuaian dengan CPL dan perkembangan keilmuan terbaru yang hanya mencakup analisis CPL.",
+        "p0": "Tidak dilakukan proses tinjauan rutin terhadap RPS secara berkala.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": 7,
+        "sub": null,
+        "kriteria": "Proses Pembelajaran\n\nSkor = (I + II) / 2",
+        "indikator": "I. Proses pembelajaran untuk memastikan efektivitas, kualitas, dan keberhasilan pencapaian CPL.",
+        "p4": "Proses pembelajaran yang efektif dalam mencapai CPL dengan mempertimbangkan:\n(1) Metode pembelajaran;\n(2) Media dan sumber belajar;\n(3) Interaksi dosen dan mahasiswa; dan\n(4) Peningkatan daya analisis kritis.",
+        "p3": "Proses pembelajaran yang efektif dalam mencapai CPL dengan mempertimbangkan:\n(1) Metode pembelajaran;\n(2) Media dan sumber belajar;\n(3) Interaksi dosen dan mahasiswa.",
+        "p2": "Proses pembelajaran yang efektif dalam mencapai CPL dengan mempertimbangkan:\n(1) Metode pembelajaran;\n(2) Media dan sumber belajar.",
+        "p1": "Proses pembelajaran yang efektif dalam mencapai CPL yang hanya mempertimbangkan metode pembelajaran.",
+        "p0": "Tidak ada skor kurang dari 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": null,
+        "sub": null,
+        "kriteria": "",
+        "indikator": "II. Tinjauan rutin proses pembelajaran.",
+        "p4": "Terdapat bukti sahih adanya sistem dan pelaksanaan pemantauan proses pembelajaran yang dilakukan secara berkala untuk memastikan kesesuaian dengan RPS. Pelaksanaan pemantauan proses pembelajaran mencakup:\n(1) Peninjauan kesesuaian dengan RPS;\n(2) Evaluasi metode pembelajaran;\n(3) Identifikasi peluang perbaikan; dan\n(4) Tindakan perbaikan.",
+        "p3": "Terdapat bukti sahih adanya sistem dan pelaksanaan pemantauan proses pembelajaran yang dilakukan secara berkala untuk memastikan kesesuaian dengan RPS. Pelaksanaan pemantauan proses pembelajaran mencakup:\n(1) Peninjauan kesesuaian dengan RPS;\n(2) Evaluasi metode pembelajaran; dan\n(3) Identifikasi peluang perbaikan.",
+        "p2": "Terdapat bukti sahih adanya sistem dan pelaksanaan pemantauan proses pembelajaran yang dilakukan secara berkala untuk memastikan kesesuaian dengan RPS. Pelaksanaan pemantauan proses pembelajaran mencakup:\n(1) Peninjauan kesesuaian dengan RPS; dan\n(2) Evaluasi metode pembelajaran.",
+        "p1": "Terdapat bukti sahih adanya sistem dan pelaksanaan pemantauan proses pembelajaran yang dilakukan secara berkala untuk memastikan kesesuaian dengan RPS. Pelaksanaan pemantauan proses pembelajaran hanya dilakukan dengan peninjauan kesesuaian dengan RPS.",
+        "p0": "Belum ada bukti sahih adanya sistem dan pelaksanaan pemantauan proses pembelajaran yang dilakukan secara berkala untuk memastikan kesesuaian dengan RPS.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": 8,
+        "sub": null,
+        "kriteria": "Basic sciences dan matematika",
+        "indikator": "Ketersediaan mata kuliah basic sciences dan matematika.\n\nTabel 3.a.4. LKPS.",
+        "p4": "Program Studi menyediakan mata kuliah basic sciences dan matematika ≥ 25 SKS.",
+        "p3": "Program Studi menyediakan mata kuliah basic sciences dan matematika 20 - 24 SKS.",
+        "p2": "Program Studi menyediakan mata kuliah basic sciences dan matematika 15 - 19 SKS.",
+        "p1": "Program Studi menyediakan mata kuliah basic sciences dan matematika 10 - 14 SKS.",
+        "p0": "Program Studi menyediakan mata kuliah basic sciences dan matematika < 10 SKS.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": 9,
+        "sub": null,
+        "kriteria": "Terselenggaranya proyek rekayasa penciri bidang prodi (Capstone design)",
+        "indikator": "Terselenggaranya capstone design yang memiliki:\n(1) Panduan pelaksanaan.\n(2) Memiliki rumusan capaian pembelajaran mata kuliah.\n(3) Menggunakan standar-standar keteknikan dan batasan-batasan realistis berdasarkan pada pengetahuan dan keterampilan yang telah diperoleh di perkuliahan sebelumnya.\n(4) Mempunyai bukti sahih pelaksanaan.\n\nTabel 3.a.5. LKPS.",
+        "p4": "Program Studi memiliki aspek (1) sampai (4).",
+        "p3": "Program Studi memiliki aspek (1) sampai (3).",
+        "p2": "Program Studi memiliki aspek (1) dan aspek (2).",
+        "p1": "Program Studi hanya memiliki aspek (1).",
+        "p0": "Program Studi tidak menyelenggarakan.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      }
+    ]
+  },
+  {
+    "title": "3.2. Penelitian dan Pengabdian kepada Masyarakat (PkM)",
+    "items": [
+      {
+        "no": 10,
+        "sub": null,
+        "kriteria": "Penelitian dan PkM DTPS yang sesuai dengan peta jalan",
+        "indikator": "Persentase kegiatan penelitian dan PkM DTPS yang sesuai dengan peta jalan penelitian dan PkM yang mendukung VMTS UPPS dan visi keilmuan program studi (PPPkM)",
+        "p4": "Jika PPPkM ≥ 50%,\nmaka Skor = 4",
+        "p3": "Jika PPPkM < 50%,\nmaka Skor = 1 + (6 x PPPkM)",
+        "p2": "",
+        "p1": "",
+        "p0": "Tidak ada skor kurang dari 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": [],
+        "segments": [
+          {
+            "span": 1,
+            "text": "Jika PPPkM ≥ 50%,\nmaka Skor = 4"
+          },
+          {
+            "span": 3,
+            "text": "Jika PPPkM < 50%,\nmaka Skor = 1 + (6 x PPPkM)"
+          },
+          {
+            "span": 1,
+            "text": "Tidak ada skor kurang dari 1."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "IV. Sumber Daya Manusia",
+    "items": [
+      {
+        "no": 11,
+        "sub": "Profil Dosen (Indikator Kinerja Utama)",
+        "kriteria": "Profil Dosen",
+        "indikator": "Kecukupan dosen homebase (DHB)\n\nTabel 4 LKPS.",
+        "p4": "DHB ≥ 5",
+        "p3": "",
+        "p2": "",
+        "p1": "",
+        "p0": "DHB < 5",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": [],
+        "segments": [
+          {
+            "span": 1,
+            "text": "DHB ≥ 5"
+          },
+          {
+            "span": 3,
+            "text": "Tidak ada skor 1 s.d. 3"
+          },
+          {
+            "span": 1,
+            "text": "DHB < 5"
+          }
+        ]
+      },
+      {
+        "no": 12,
+        "sub": null,
+        "kriteria": "",
+        "indikator": "Dosen pembagi rasio untuk disesuaikan sebagai DTPS.\n\nTabel 4 LKPS.",
+        "p4": "Jika NDTPS ≥ 12 dan PDTT ≤ 10% ,\nmaka Skor = 4",
+        "p3": "Jika 5 ≤ NDTPS < 12 dan PDTT ≤ 40% ,\nmaka Skor = 2 + 2 (A x B)\njika NDTPS ≥ 12 dan 10% < PDTT ≤ 40% ,\nMaka Skor = 2 + (2 x B)",
+        "p2": "",
+        "p1": "Jika NDTPS ≥ 5 dan PDTT > 40%,\nmaka skor = 2",
+        "p0": "Jika NDTPS < 5 ,\nmaka Skor = 0",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": [],
+        "formula": "NDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nNDTT = Jumlah dosen tidak tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nNDT = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah di program studi yang diakreditasi.\nPDTT = (NDTT / (NDT + NDTT)) x 100%.\nA= ((NDTPS – 5) / 7).\nB = (40%-PDTT)/40%, Jika PDTT ≤ 40%.\nB = (40%-PDTT)/30%, Jika 10% < PDTT ≤ 40%.",
+        "segments": [
+          {
+            "span": 1,
+            "text": "Jika NDTPS ≥ 12 dan PDTT ≤ 10% ,\nmaka Skor = 4"
+          },
+          {
+            "span": 2,
+            "text": "Jika 5 ≤ NDTPS < 12 dan PDTT ≤ 40% ,\nmaka Skor = 2 + 2 (A x B)\njika NDTPS ≥ 12 dan 10% < PDTT ≤ 40% ,\nMaka Skor = 2 + (2 x B)"
+          },
+          {
+            "span": 1,
+            "text": "Jika NDTPS ≥ 5 dan PDTT > 40%,\nmaka skor = 2"
+          },
+          {
+            "span": 1,
+            "text": "Jika NDTPS < 5 ,\nmaka Skor = 0"
+          }
+        ]
+      },
+      {
+        "no": 13,
+        "sub": null,
+        "kriteria": "",
+        "indikator": "Kualifikasi akademik DTPS.\n\nTabel 4 LKPS.",
+        "p4": "Jika PDS3 ≥ 20% ,\nmaka Skor = 4",
+        "p3": "Jika PDS3 < 20% ,\nmaka Skor = 2 + (PDS3 x 10)",
+        "p2": "",
+        "p1": "Tidak ada Skor kurang dari 2.",
+        "p0": "",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": [],
+        "formula": "NDS3 = Jumlah DTPS yang berpendidikan tertinggi Doktor/Doktor Terapan.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nPDS3 = (NDS3 / NDTPS) x 100%",
+        "segments": [
+          {
+            "span": 1,
+            "text": "Jika PDS3 ≥ 20% ,\nmaka Skor = 4"
+          },
+          {
+            "span": 2,
+            "text": "Jika PDS3 < 20% ,\nmaka Skor = 2 + (PDS3 x 10)"
+          },
+          {
+            "span": 2,
+            "text": "Tidak ada Skor kurang dari 2."
+          }
+        ]
+      },
+      {
+        "no": 14,
+        "sub": null,
+        "kriteria": "",
+        "indikator": "Jabatan akademik DTPS.\n\nTabel 4 LKPS.",
+        "p4": "Jika PGBLKL ≥ 50% ,\nmaka Skor = 4",
+        "p3": "Jika PGBLKL < 50% ,\nmaka Skor = 2 + (PGBLKL x 4)",
+        "p2": "",
+        "p1": "Tidak ada Skor kurang dari 2.",
+        "p0": "",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": [],
+        "formula": "NDGB = Jumlah DTPS yang memiliki jabatan akademik Guru Besar.\nNDLK = Jumlah DTPS yang memiliki jabatan akademik Lektor Kepala.\nNDL = Jumlah DTPS yang memiliki jabatan akademik Lektor.\nNDTPS = Jumlah dosen tetap yang ditugaskan sebagai pengampu mata kuliah dengan bidang keahlian yang sesuai dengan kompetensi inti program studi yang diakreditasi.\nPGBLKL = ((NDGB + NDLK + NDL) / NDTPS) x 100%.",
+        "segments": [
+          {
+            "span": 1,
+            "text": "Jika PGBLKL ≥ 50% ,\nmaka Skor = 4"
+          },
+          {
+            "span": 2,
+            "text": "Jika PGBLKL < 50% ,\nmaka Skor = 2 + (PGBLKL x 4)"
+          },
+          {
+            "span": 2,
+            "text": "Tidak ada Skor kurang dari 2."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "V. Sarana dan Prasarana",
+    "items": [
+      {
+        "no": 15,
+        "sub": null,
+        "kriteria": "Kecukupan dan mutu sarana dan prasarana",
+        "indikator": "Kecukupan dan mutu sarana dan prasarana untuk mendukung kegiatan akademik yang meliputi:\n(1) Ketersediaan media pembelajaran, perangkat elektronik, alat praktik laboratorium;\n(2) Ketersediaan ruang kelas, laboratorium sesuai dengan panduan asosiasi penyelenggara program studi, dan perpustakaan;\n(3) Kelayakan sarana dan prasarana;\n(4) Kemudahan akses sarana prasarana.\n\nTabel 5 LKPS.",
+        "p4": "Memenuhi empat unsur kecukupan dan mutu sarana prasarana kegiatan akademik.",
+        "p3": "Memenuhi unsur (1), (2), dan (3) kecukupan dan mutu sarana prasarana kegiatan akademik.",
+        "p2": "Memenuhi unsur (1) dan (2) kecukupan dan mutu sarana prasarana kegiatan akademik.",
+        "p1": "Hanya memenuhi unsur (1) kecukupan dan mutu sarana prasarana kegiatan akademik.",
+        "p0": "Tidak ada skor kurang dari 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      }
+    ]
+  },
+  {
+    "title": "VI. Mahasiswa",
+    "items": [
+      {
+        "no": 16,
+        "sub": null,
+        "kriteria": "Masa studi",
+        "indikator": "Masa studi.\n\nMS = Rata-rata masa studi lulusan (tahun).\n\nTabel 6.a dan 6.b LKPS.",
+        "p4": "Jika 3,5 < MS ≤ 4,5 ,\nmaka Skor = 4",
+        "p3": "Jika 4,5 < MS ≤ 8 ,\nmaka Skor = (55 - (6 x MS))/7",
+        "p2": "",
+        "p1": "",
+        "p0": "Jika MS ≤ 3 ,\nmaka Skor = 0",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": [],
+        "segments": [
+          {
+            "span": 1,
+            "text": "Jika 3,5 < MS ≤ 4,5 ,\nmaka Skor = 4"
+          },
+          {
+            "span": 3,
+            "text": "Jika 4,5 < MS ≤ 8 ,\nmaka Skor = (55 - (6 x MS))/7"
+          },
+          {
+            "span": 1,
+            "text": "Jika MS ≤ 3 ,\nmaka Skor = 0"
+          }
+        ]
+      },
+      {
+        "no": 17,
+        "sub": null,
+        "kriteria": "Persentase lulusan tepat waktu",
+        "indikator": "Persentase kelulusan tepat waktu (PTW)\n\nRumus perhitungan:\nPTW = ((b/a) x 100%)\n\nTabel 6.a dan 6.b LKPS.",
+        "p4": "Jika PTW ≥ 50%,\nmaka skor = 4.",
+        "p3": "Jika 0% < PTW < 50%,\nmaka skor = 1 + (6 x PTW).",
+        "p2": "",
+        "p1": "",
+        "p0": "Jika PTW = 0,\nmaka skor = 0.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": [],
+        "segments": [
+          {
+            "span": 1,
+            "text": "Jika PTW ≥ 50%,\nmaka skor = 4."
+          },
+          {
+            "span": 3,
+            "text": "Jika 0% < PTW < 50%,\nmaka skor = 1 + (6 x PTW)."
+          },
+          {
+            "span": 1,
+            "text": "Jika PTW = 0,\nmaka skor = 0."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "VII. Sistem Penjaminan Mutu",
+    "items": [
+      {
+        "no": 18,
+        "sub": null,
+        "kriteria": "Keberadaan unit penjaminan mutu dan komitmen pimpinan\n\nSkor = (I + II) / 2",
+        "indikator": "I. Keberadaan unit penjaminan mutu UPPS dan komitmen pimpinan dengan keberadaan 4 aspek:\n(1) Dokumen legal pembentukan unsur pelaksana penjaminan mutu;\n(2) Dokumen legal bahwa auditor bersifat independen;\n(3) Dokumen pelaksanaan audit mutu internal;\n(4) Dokumen Rapat Tinjauan Manajemen (RTM).",
+        "p4": "UPPS memiliki aspek nomor (1) sampai dengan nomor (4).",
+        "p3": "UPPS memiliki aspek nomor (1) sampai dengan nomor (3).",
+        "p2": "UPPS memiliki aspek nomor (1) dan aspek nomor (2).",
+        "p1": "UPPS memiliki aspek nomor (1).",
+        "p0": "UPPS tidak memiliki dokumen.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": null,
+        "sub": null,
+        "kriteria": "Ketersediaan perangkat SPMI dan pengakuan mutu eksternal",
+        "indikator": "II. Ketersediaan perangkat SPMI yang minimal mencakup:\n1. Kebijakan SPMI;\n2. Pedoman penerapan siklus PPEPP standar pendidikan tinggi dalam SPMI;\n3. Standar dan/atau kriteria, norma, acuan mutu penyelenggaraan pendidikan dan pengelolaan perguruan tinggi; dan\n4. Tata cara pendokumentasian implementasi SPMI, serta sistem penjaminan mutu memiliki pengakuan mutu dari lembaga audit eksternal, lembaga akreditasi, dan lembaga sertifikasi.\n\nTabel 7.a. LKPS.",
+        "p4": "UPPS memiliki perangkat SPMI yang minimal mencakup:\n1. Kebijakan SPMI;\n2. Pedoman penerapan siklus PPEPP standar pendidikan tinggi dalam SPMI;\n3. Standar dan/atau kriteria, norma, acuan mutu penyelenggaraan pendidikan dan pengelolaan perguruan tinggi; dan\n4. Tata cara pendokumentasian implementasi SPMI yang lengkap dan dikembangkan secara berkelanjutan serta memiliki pengakuan mutu internasional.",
+        "p3": "UPPS memiliki perangkat SPMI yang minimal mencakup:\n1. Kebijakan SPMI;\n2. Pedoman penerapan siklus PPEPP standar pendidikan tinggi dalam SPMI;\n3. Standar dan/atau kriteria, norma, acuan mutu penyelenggaraan pendidikan dan pengelolaan perguruan tinggi; dan\n4. Tata cara pendokumentasian implementasi SPMI yang lengkap dan dikembangkan secara berkelanjutan serta memiliki pengakuan mutu nasional.",
+        "p2": "UPPS memiliki perangkat SPMI yang minimal mencakup:\n1. Kebijakan SPMI;\n2. Pedoman penerapan siklus PPEPP standar pendidikan tinggi dalam SPMI;\n3. Standar dan/atau kriteria, norma, acuan mutu penyelenggaraan pendidikan dan pengelolaan perguruan tinggi; dan\n4. Tata cara pendokumentasian implementasi SPMI yang lengkap dan belum dikembangkan secara berkelanjutan serta memiliki pengakuan mutu nasional.",
+        "p1": "UPPS belum memiliki perangkat SPMI yang minimal mencakup:\n1. Kebijakan SPMI;\n2. Pedoman penerapan siklus PPEPP standar pendidikan tinggi dalam SPMI;\n3. Standar dan/atau kriteria, norma, acuan mutu penyelenggaraan pendidikan dan pengelolaan perguruan tinggi; dan\n4. Tata cara pendokumentasian implementasi SPMI.",
+        "p0": "Tidak ada skor dibawah 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": 19,
+        "sub": null,
+        "kriteria": "Indikator Kinerja Tambahan (IKT)",
+        "indikator": "IKT disusun sesuai dengan unsur:\n(1) Tujuan strategis organisasi;\n(2) Memberikan dampak positif dan terukur;\n(3) Menunjukkan daya saing internasional;\n(4) Telah diukur dan dianalisis untuk perbaikan UPPS dan Program studi.",
+        "p4": "Memenuhi unsur (1), (2), (3), dan (4) IKT.",
+        "p3": "Memenuhi unsur (1), (2), dan (3) IKT.",
+        "p2": "Memenuhi unsur (1) dan (2) IKT.",
+        "p1": "Hanya memenuhi unsur (1) IKT.",
+        "p0": "Tidak ada skor kurang dari 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      },
+      {
+        "no": 20,
+        "sub": null,
+        "kriteria": "Keterlaksanaan Penjaminan Mutu dan Audit Mutu Internal",
+        "indikator": "Keterlaksanaan Sistem Penjaminan Mutu Internal (SPMI) yang memenuhi aspek berikut:\n(1) Tersedianya dokumen IKU dan IKT Pendidikan, Penelitian dan PkM;\n(2) Terlaksananya siklus penjaminan mutu (siklus PPEPP);\n(3) Bukti sahih efektivitas pelaksanaan penjaminan mutu;\n(4) Tersedianya bukti peningkatan standar.\n\nTabel 7.b. LKPS.",
+        "p4": "UPPS dan PS telah melaksanakan SPMI yang memenuhi 4 aspek.",
+        "p3": "UPPS dan PS telah melaksanakan SPMI yang memenuhi aspek nomor (1) sampai dengan (3).",
+        "p2": "UPPS dan PS telah melaksanakan SPMI yang memenuhi aspek nomor (1) sampai dengan (2).",
+        "p1": "UPPS dan PS telah melaksanakan SPMI yang memenuhi aspek nomor (1).",
+        "p0": "Tidak ada skor kurang dari 1.",
+        "lkps": "LKPS",
+        "lkpsLink": "",
+        "datadukung": []
+      }
+    ]
+  }
+];
   const data = {
     2023: sections2023,
-    2028: sections2023
+    2028: sections2028
   };
 
   function escapeHtml(str) {
     if (!str) return '';
     return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // Untuk menyisipkan teks bebas (misal judul dokumen) dengan aman ke dalam
+  // atribut onclick="...('...')" — menangani &, <, >, backslash, kutip satu,
+  // kutip dua, dan baris baru sekaligus.
+  function jsAttrEscape(str) {
+    return escapeHtml(String(str || ''))
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'")
+      .replace(/"/g, '&quot;')
+      .replace(/\n/g, ' ');
   }
 
   function escapeRegex(str) {
@@ -2701,16 +2868,560 @@
     return esc.replace(/\n/g, '<br>').replace(/\[\[GARIS\]\]/g, '<hr class="formula-divider">');
   }
 
-  function renderDataDukung(items) {
-    if (!items || !items.length) return '';
-    return items.map(({ nama, link }) => {
+  /* ===================================================
+     KONFIGURASI UPLOAD DOKUMEN
+     Isi APPS_SCRIPT_URL dengan URL Web App hasil deploy
+     Google Apps Script (lihat file Code.gs). Selama masih
+     kosong / placeholder, tombol upload otomatis disembunyikan
+     dan halaman tetap berfungsi seperti biasa (link manual saja).
+  =================================================== */
+  const CONFIG = {
+    APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxmUY4z6foShViZyEbzEhBFtp1fQdrXaBfh97r6aVdujN6X_E53rgsdJ4noKf_-wOAk1Q/exec',
+    MAX_FILE_MB: 15
+  };
+  const uploadEnabled = CONFIG.APPS_SCRIPT_URL && CONFIG.APPS_SCRIPT_URL.indexOf('https://') === 0;
+
+  // Dokumen hasil upload (dari Google Sheet via Apps Script), keyed by item._id
+  let uploadedDocs = {};
+
+  // Cache lokal (localStorage) supaya dokumen yang sudah pernah dimuat bisa
+  // langsung tampil tanpa jeda loading saat halaman dibuka lagi. Data asli
+  // tetap dari server (Google Sheet) -- cache ini cuma untuk tampilan awal
+  // yang lebih instan, lalu tetap ditimpa begitu jawaban server datang.
+  const DOCS_STORAGE_KEY = 'pnp_jtm_docs_cache';
+
+  function loadDocsLocalCache() {
+    try {
+      const raw = localStorage.getItem(DOCS_STORAGE_KEY);
+      uploadedDocs = raw ? JSON.parse(raw) : {};
+    } catch (err) {
+      console.warn('Gagal memuat cache dokumen:', err);
+      uploadedDocs = {};
+    }
+  }
+
+  function saveDocsLocalCache() {
+    try {
+      localStorage.setItem(DOCS_STORAGE_KEY, JSON.stringify(uploadedDocs));
+    } catch (err) {
+      console.warn('Gagal menyimpan cache dokumen:', err);
+    }
+  }
+
+  function renderDataDukung(item) {
+    const items = item.datadukung || [];
+    const extra = uploadedDocs[item._id] || [];
+
+    let html = items.map(({ nama, link }) => {
       const url = link || 'https://drive.google.com/drive/folders/GANTI_DENGAN_ID_FOLDER';
       const label = highlight(escapeHtml(nama));
       return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="link-doc">${label}</a>`;
     }).join('');
+
+    // Dokumen hasil upload: dikasih tombol ubah judul (✎) dan hapus (×) kecil di sampingnya.
+    // Judul dinomori otomatis (1. 2. 3. ...) sesuai urutan upload — nama file asli tidak diubah.
+    html += extra.map(({ nama, link, docId }, idx) => {
+      const label = `${idx + 1}. ${highlight(escapeHtml(nama))}`;
+      const adminUnlocked = uploadEnabled && isAdminUnlocked();
+      const namaJsSafe = jsAttrEscape(nama);
+      const renameBtn = adminUnlocked
+        ? `<button type="button" class="btn-rename-doc" title="Ubah judul dokumen" onclick="renameDokumen('${item._id}', '${docId}', '${namaJsSafe}')">&#9998;</button>`
+        : '';
+      const delBtn = adminUnlocked
+        ? `<button type="button" class="btn-del-doc" title="Hapus dokumen" onclick="deleteDokumen('${item._id}', '${docId}')">&times;</button>`
+        : '';
+      return `<span class="doc-uploaded-wrap"><a href="${escapeHtml(link)}" target="_blank" rel="noopener" class="link-doc">${label}</a>${renameBtn}${delBtn}</span>`;
+    }).join('');
+
+    if (uploadEnabled) {
+      const sectionTitleEsc = escapeHtml((item._sectionTitle || '').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,' '));
+      const standarNoArg = item._standarNo != null ? item._standarNo : 'null';
+      html += `
+        <button type="button" class="btn-upload-doc" onclick="startUpload('${item._id}', ${standarNoArg}, '${sectionTitleEsc}')">+ Upload dokumen</button>
+        <input type="file" id="file-input-${item._id}" style="display:none" onchange="uploadDokumen('${item._id}', this, ${standarNoArg}, '${sectionTitleEsc}')">
+        <button type="button" class="btn-upload-doc btn-add-link" onclick="addLinkDokumen('${item._id}', ${standarNoArg}, '${sectionTitleEsc}')">+ Tambah link</button>
+        <span class="upload-status" id="upload-status-${item._id}"></span>
+        <div class="doc-progress-wrap" id="doc-progress-${item._id}">
+          <div class="doc-progress-track"><div class="doc-progress-fill" id="doc-progress-fill-${item._id}"></div></div>
+          <span class="doc-progress-text" id="doc-progress-text-${item._id}">0%</span>
+        </div>`;
+    }
+    return html;
   }
 
-  let currentYear = 2023;
+  /* ===================================================
+     SKOR CAPAIAN (0-4) PER KRITERIA
+     Hanya bisa diisi/diubah saat Mode Admin aktif, lewat
+     dropdown pilihan (bukan ketik bebas) supaya nilainya
+     selalu konsisten 0-4. Disimpan di localStorage browser
+     ini (per tahun + per kriteria), jadi tetap tersimpan
+     walau halaman ditutup/dibuka lagi di perangkat yang sama.
+  =================================================== */
+  const SKOR_STORAGE_KEY = 'pnp_jtm_skor_data';
+  let skorData = {};
+
+  function skorKey(itemId) {
+    return currentYear + '::' + itemId;
+  }
+
+  // localStorage di sini cuma dipakai sbg CACHE lokal (biar tampilan langsung
+  // ada isinya sebelum server selesai dijawab). Sumber data yang sebenarnya
+  // ada di Google Sheet lewat Apps Script (sama seperti dokumen), supaya
+  // skor yang diisi tampil sama di semua akun/browser/perangkat.
+  function loadSkorLocalCache() {
+    try {
+      const raw = localStorage.getItem(SKOR_STORAGE_KEY);
+      skorData = raw ? JSON.parse(raw) : {};
+    } catch (err) {
+      console.warn('Gagal memuat skor tersimpan:', err);
+      skorData = {};
+    }
+  }
+
+  function saveSkorLocalCache() {
+    try {
+      localStorage.setItem(SKOR_STORAGE_KEY, JSON.stringify(skorData));
+    } catch (err) {
+      console.warn('Gagal menyimpan skor ke cache lokal:', err);
+    }
+  }
+
+  // Dipanggil sekali saat halaman dibuka: tampilkan dulu cache lokal (kalau
+  // ada), lalu tarik data terbaru dari server supaya selalu sinkron dengan
+  // apa yang sudah diisi lewat browser/akun lain.
+  async function loadSkorData() {
+    loadSkorLocalCache();
+
+    if (!uploadEnabled) return;
+    try {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL + '?action=getSkor', { method: 'GET' });
+      const result = await res.json();
+      if (result.success) {
+        skorData = result.data || {};
+        saveSkorLocalCache();
+        updateTotalSkorBar();
+        renderTable(currentYear);
+      }
+    } catch (err) {
+      console.warn('Gagal memuat skor dari server:', err);
+    }
+  }
+
+  function getSkor(itemId) {
+    const v = skorData[skorKey(itemId)];
+    return (v === undefined || v === null || v === '') ? null : Number(v);
+  }
+
+  async function setSkorValue(itemId, value) {
+    const key = skorKey(itemId);
+    const tahunSaatIni = currentYear;
+    const password = getAdminPassword('Masukkan password admin untuk menyimpan skor:');
+    if (!password) { renderTable(currentYear); return; } // batal -> kembalikan tampilan dropdown ke nilai semula
+    updateAdminBtn();
+
+    // Update tampilan dulu supaya terasa responsif, baru dikirim ke server.
+    if (value === '' || value === null || value === undefined) {
+      delete skorData[key];
+    } else {
+      skorData[key] = Number(value);
+    }
+    saveSkorLocalCache();
+    updateTotalSkorBar();
+
+    try {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'setSkor',
+          password: password,
+          itemId: itemId,
+          tahun: tahunSaatIni,
+          value: (value === '' || value === null || value === undefined) ? '' : Number(value)
+        })
+      });
+      const result = await res.json();
+      if (!result.success) {
+        if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); }
+        alert('Gagal menyimpan skor ke server: ' + (result.error || 'tidak diketahui') + '\nPerubahan baru tersimpan sementara di browser ini, coba isi ulang.');
+      }
+    } catch (err) {
+      alert('Gagal menyimpan skor ke server: ' + err.message + '\nPerubahan baru tersimpan sementara di browser ini, coba isi ulang.');
+    }
+  }
+
+  const SKOR_OPTIONS = [4, 3, 2, 1, 0];
+
+  function renderSkorCell(item) {
+    const val = getSkor(item._id);
+    if (isAdminUnlocked()) {
+      let options = `<option value=""${val === null ? ' selected' : ''}>–</option>`;
+      SKOR_OPTIONS.forEach(n => {
+        options += `<option value="${n}"${val === n ? ' selected' : ''}>${n}</option>`;
+      });
+      return `<div class="skor-content"><select class="skor-select" aria-label="Pilih skor capaian" onchange="setSkorValue('${item._id}', this.value)">${options}</select></div>`;
+    }
+    const badge = val === null
+      ? `<span class="skor-badge skor-empty">–</span>`
+      : `<span class="skor-badge">${val}</span>`;
+    return `<div class="skor-content">${badge}</div>`;
+  }
+
+  function updateTotalSkorBar() {
+    const bar = document.getElementById('totalSkorBar');
+    if (!bar) return;
+
+    const sections = data[currentYear] || [];
+    let total = 0, filled = 0, all = 0;
+    sections.forEach(section => {
+      section.items.forEach(item => {
+        if (!item._id) return;
+        all++;
+        const v = getSkor(item._id);
+        if (v !== null) { total += v; filled++; }
+      });
+    });
+
+    const avg = filled > 0 ? (total / filled).toFixed(2) : '0';
+    document.getElementById('totalSkorValue').textContent = total;
+    document.getElementById('totalSkorCount').textContent = filled + ' / ' + all;
+    document.getElementById('totalSkorAvg').textContent = avg;
+  }
+
+  // Password admin disimpan sementara di sessionStorage supaya tidak perlu
+  // diketik ulang setiap upload/hapus selama tab browser masih terbuka.
+  // Otomatis hilang saat tab ditutup.
+  function getAdminPassword(promptText) {
+    const cached = sessionStorage.getItem('adminPassword');
+    if (cached) return cached;
+    const pwd = window.prompt(promptText);
+    if (pwd) sessionStorage.setItem('adminPassword', pwd);
+    return pwd; // null = dibatalkan, '' = OK tapi kosong, string = terisi
+  }
+
+  function clearAdminPassword() {
+    sessionStorage.removeItem('adminPassword');
+  }
+
+  function isAdminUnlocked() {
+    return !!sessionStorage.getItem('adminPassword');
+  }
+
+  function updateAdminBtn() {
+    const btn = document.getElementById('adminModeBtn');
+    if (!btn) return;
+    btn.style.display = uploadEnabled ? '' : 'none';
+    btn.textContent = isAdminUnlocked() ? '🔓 Mode Admin Aktif' : '🔒 Mode Admin Nonaktif';
+  }
+
+  function toggleAdminMode() {
+    if (isAdminUnlocked()) {
+      if (confirm('Keluar dari mode admin? Tombol hapus dokumen akan disembunyikan lagi.')) {
+        clearAdminPassword();
+        updateAdminBtn();
+        renderTable(currentYear);
+      }
+      return;
+    }
+    const pwd = getAdminPassword('Masukkan password admin untuk mengaktifkan mode admin (upload/hapus dokumen):');
+    if (!pwd) return;
+    updateAdminBtn();
+    renderTable(currentYear);
+  }
+
+  // Diklik lewat tombol "+ Upload dokumen": minta password DULU,
+  // baru file explorer dibuka kalau password sudah diisi.
+  function startUpload(itemId, standarNo, sectionTitle) {
+    const password = getAdminPassword('Masukkan password admin untuk mengunggah dokumen:');
+    if (!password) return; // batal atau kosong -> file explorer tidak dibuka
+    updateAdminBtn();
+    const fileInput = document.getElementById('file-input-' + itemId);
+    if (fileInput) fileInput.click();
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ===================================================
+     PROGRESS BAR UPLOAD / HAPUS DOKUMEN
+     Dipakai bareng untuk 2 alur: upload file (progres asli,
+     dilacak dari XMLHttpRequest.upload.onprogress) dan hapus
+     dokumen (progres disimulasikan karena request-nya kecil
+     & instan, tapi tetap dikasih indikator persentase yang
+     berjalan supaya terlihat proses sedang berlangsung).
+  =================================================== */
+  function docProgressEls(itemId) {
+    return {
+      wrap: document.getElementById('doc-progress-' + itemId),
+      fill: document.getElementById('doc-progress-fill-' + itemId),
+      text: document.getElementById('doc-progress-text-' + itemId)
+    };
+  }
+
+  function showDocProgress(itemId) {
+    const { wrap, fill, text } = docProgressEls(itemId);
+    if (!wrap) return;
+    wrap.classList.remove('is-error', 'is-done');
+    wrap.classList.add('is-active');
+    if (fill) fill.style.width = '0%';
+    if (text) text.textContent = '0%';
+  }
+
+  function setDocProgress(itemId, percent) {
+    const { fill, text } = docProgressEls(itemId);
+    const p = Math.max(0, Math.min(100, Math.round(percent)));
+    if (fill) fill.style.width = p + '%';
+    if (text) text.textContent = p + '%';
+  }
+
+  function finishDocProgress(itemId, ok) {
+    const { wrap } = docProgressEls(itemId);
+    setDocProgress(itemId, 100);
+    if (wrap) wrap.classList.add(ok ? 'is-done' : 'is-error');
+    setTimeout(() => {
+      if (!wrap) return;
+      wrap.classList.remove('is-active', 'is-done', 'is-error');
+    }, 900);
+  }
+
+  // Progres simulasi untuk aksi cepat (mis. hapus dokumen) yang tidak
+  // punya data ukuran transfer nyata untuk dilacak. Naik pelan menuju 90%
+  // lalu berhenti menunggu respons server; begitu respons datang dipanggil
+  // finishDocProgress() untuk melompat ke 100%.
+  function startSimulatedProgress(itemId) {
+    showDocProgress(itemId);
+    let pct = 0;
+    const timer = setInterval(() => {
+      pct += (90 - pct) * 0.18 + 1;
+      if (pct >= 90) pct = 90;
+      setDocProgress(itemId, pct);
+    }, 120);
+    return () => clearInterval(timer);
+  }
+
+  // Catatan: sengaja TIDAK memakai XMLHttpRequest + xhr.upload.onprogress
+  // untuk melacak progres unggah "asli". Memasang listener di xhr.upload
+  // membuat browser mewajibkan preflight OPTIONS untuk request lintas
+  // origin, dan Google Apps Script (backend upload di sini) tidak bisa
+  // membalas preflight tsb -- akibatnya upload selalu gagal. Karena itu
+  // upload tetap pakai fetch() biasa, dengan progres yang disimulasikan
+  // lewat startSimulatedProgress() (lihat fungsi di atas).
+
+  // Diklik lewat tombol "+ Tambah link": minta password dulu, lalu minta
+  // URL-nya (misalnya link Google Spreadsheet), lalu judulnya, baru disimpan
+  // ke Sheet -- tanpa upload file apapun ke Drive.
+  async function addLinkDokumen(itemId, standarNo, sectionTitle) {
+    const password = getAdminPassword('Masukkan password admin untuk menambahkan link:');
+    if (!password) return;
+    updateAdminBtn();
+
+    const url = window.prompt('Masukkan URL link (contoh: link Google Spreadsheet):');
+    if (url === null) return; // batal
+    const trimmedUrl = url.trim();
+    if (!trimmedUrl) { alert('URL wajib diisi.'); return; }
+    if (!/^https?:\/\//i.test(trimmedUrl)) { alert('URL harus diawali http:// atau https://'); return; }
+
+    const title = window.prompt('Judul link (akan tampil sebagai nama link):', 'Link Dokumen');
+    if (title === null) return; // batal
+    const finalTitle = title.trim() || 'Link Dokumen';
+
+    const statusEl = document.getElementById('upload-status-' + itemId);
+    if (statusEl) statusEl.textContent = ' Menyimpan link...';
+
+    try {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'link',
+          password: password,
+          itemId: itemId,
+          nama: finalTitle,
+          link: trimmedUrl,
+          standarNo: standarNo,
+          standarJudul: sectionTitle
+        })
+      });
+      const result = await res.json();
+      if (result.success) {
+        if (!uploadedDocs[itemId]) uploadedDocs[itemId] = [];
+        uploadedDocs[itemId].push({ docId: result.docId, nama: result.nama, link: result.link });
+        if (statusEl) statusEl.textContent = ' Link berhasil ditambahkan.';
+        updateAdminBtn();
+        renderTable(currentYear);
+      } else {
+        if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); renderTable(currentYear); }
+        if (statusEl) statusEl.textContent = ' Gagal: ' + (result.error || 'tidak diketahui');
+      }
+    } catch (err) {
+      if (statusEl) statusEl.textContent = ' Gagal menyimpan link: ' + err.message;
+    }
+  }
+
+  async function uploadDokumen(itemId, inputEl, standarNo, sectionTitle) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById('upload-status-' + itemId);
+
+    if (file.size > CONFIG.MAX_FILE_MB * 1024 * 1024) {
+      if (statusEl) statusEl.textContent = ` Ukuran file maksimal ${CONFIG.MAX_FILE_MB}MB.`;
+      inputEl.value = '';
+      return;
+    }
+
+    // Minta judul dokumen dulu (default = nama file tanpa ekstensi, bisa diedit bebas)
+    const defaultTitle = file.name.replace(/\.[^/.]+$/, '');
+    const docTitle = window.prompt('Judul dokumen (akan tampil sebagai nama link):', defaultTitle);
+    if (docTitle === null) { inputEl.value = ''; return; } // batal
+    const finalTitle = docTitle.trim() || file.name;
+
+    const password = getAdminPassword('Masukkan password admin untuk mengunggah dokumen:');
+    if (password === null) { inputEl.value = ''; return; } // batal
+    if (!password) {
+      if (statusEl) statusEl.textContent = ' Password wajib diisi.';
+      inputEl.value = '';
+      return;
+    }
+
+    if (statusEl) statusEl.textContent = ' Mengunggah...';
+    // Progres di sini disimulasikan (bukan dilacak byte asli via
+    // xhr.upload.onprogress) karena memasang listener di xhr.upload
+    // memaksa browser mengirim preflight OPTIONS untuk request lintas
+    // origin -- dan Google Apps Script tidak bisa membalas preflight itu,
+    // sehingga upload selalu gagal. Pakai fetch biasa (yang sudah terbukti
+    // cocok dengan Apps Script) supaya upload tetap berhasil seperti semula.
+    const stopSimulated = startSimulatedProgress(itemId);
+
+    try {
+      const base64Data = await readFileAsBase64(file);
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // hindari CORS preflight
+        body: JSON.stringify({
+          action: 'upload',
+          password: password,
+          itemId: itemId,
+          nama: finalTitle,
+          fileName: file.name,
+          mimeType: file.type,
+          base64Data: base64Data,
+          standarNo: standarNo,
+          standarJudul: sectionTitle
+        })
+      });
+      const result = await res.json();
+      stopSimulated();
+      if (result.success) {
+        if (!uploadedDocs[itemId]) uploadedDocs[itemId] = [];
+        uploadedDocs[itemId].push({ docId: result.docId, nama: result.nama, link: result.link });
+        finishDocProgress(itemId, true);
+        if (statusEl) statusEl.textContent = ' Berhasil diunggah.';
+        updateAdminBtn();
+        setTimeout(() => renderTable(currentYear), 500);
+      } else {
+        finishDocProgress(itemId, false);
+        if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); renderTable(currentYear); }
+        if (statusEl) statusEl.textContent = ' Gagal: ' + (result.error || 'tidak diketahui');
+      }
+    } catch (err) {
+      stopSimulated();
+      finishDocProgress(itemId, false);
+      if (statusEl) statusEl.textContent = ' Gagal mengunggah: ' + err.message;
+    } finally {
+      inputEl.value = '';
+    }
+  }
+
+  async function renameDokumen(itemId, docId, currentNama) {
+    const password = getAdminPassword('Masukkan password admin untuk mengubah judul dokumen:');
+    if (password === null) return; // batal
+    if (!password) { alert('Password wajib diisi.'); return; }
+
+    const namaBaru = window.prompt('Judul baru untuk dokumen ini:', currentNama);
+    if (namaBaru === null) return; // batal
+    const trimmed = namaBaru.trim();
+    if (!trimmed) { alert('Judul tidak boleh kosong.'); return; }
+
+    try {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'rename', password: password, docId: docId, nama: trimmed })
+      });
+      const result = await res.json();
+      if (result.success) {
+        if (uploadedDocs[itemId]) {
+          const doc = uploadedDocs[itemId].find(d => d.docId === docId);
+          if (doc) doc.nama = result.nama;
+        }
+        updateAdminBtn();
+        renderTable(currentYear);
+      } else {
+        if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); renderTable(currentYear); }
+        alert('Gagal mengubah judul: ' + (result.error || 'tidak diketahui'));
+      }
+    } catch (err) {
+      alert('Gagal mengubah judul: ' + err.message);
+    }
+  }
+
+  async function deleteDokumen(itemId, docId) {
+    if (!confirm('Yakin mau menghapus dokumen ini? Tindakan ini tidak bisa dibatalkan.')) return;
+
+    const password = getAdminPassword('Masukkan password admin untuk menghapus dokumen:');
+    if (password === null) return; // batal
+    if (!password) { alert('Password wajib diisi.'); return; }
+
+    const stopSimulated = startSimulatedProgress(itemId);
+
+    try {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'delete', password: password, docId: docId })
+      });
+      const result = await res.json();
+      stopSimulated();
+      if (result.success) {
+        if (uploadedDocs[itemId]) {
+          uploadedDocs[itemId] = uploadedDocs[itemId].filter(d => d.docId !== docId);
+        }
+        finishDocProgress(itemId, true);
+        setTimeout(() => renderTable(currentYear), 400);
+      } else {
+        finishDocProgress(itemId, false);
+        if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); renderTable(currentYear); }
+        alert('Gagal menghapus: ' + (result.error || 'tidak diketahui'));
+      }
+    } catch (err) {
+      stopSimulated();
+      finishDocProgress(itemId, false);
+      alert('Gagal menghapus: ' + err.message);
+    }
+  }
+
+  async function loadUploadedDocs() {
+    if (!uploadEnabled) return;
+    try {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'GET' });
+      const result = await res.json();
+      if (result.success) {
+        uploadedDocs = result.data || {};
+        saveDocsLocalCache();
+        renderTable(currentYear);
+      }
+    } catch (err) {
+      console.warn('Gagal memuat dokumen dari server:', err);
+    }
+  }
+
+  let currentYear = 2028;
   let searchQuery = '';
   let currentPage = 1;
   const ITEMS_PER_PAGE = 4; // jumlah kelompok/no. indikator per halaman (indikator + lanjutannya tidak dipisah halaman)
@@ -2789,10 +3500,18 @@
     const sections = data[yr] || [];
     const tbody = document.getElementById('tbl-body');
 
+    // Judul kolom "Elemen"/"Kriteria" HANYA berbeda untuk matriks 2028.
+    // Matriks 2023 tidak boleh berubah sama sekali, jadi tetap "Elemen".
+    const thKriteriaEl = document.getElementById('thKriteria');
+    if (thKriteriaEl) {
+      thKriteriaEl.textContent = (yr === 2028) ? 'Kriteria' : 'Elemen';
+    }
+
     // Ratakan semua kriteria dari semua standar jadi satu daftar berurutan.
     const flatAll = [];
-    sections.forEach(section => {
-      section.items.forEach(item => {
+    sections.forEach((section, sIdx) => {
+      section.items.forEach((item, iIdx) => {
+        if (!item._id) item._id = 'y' + yr + '-it-' + sIdx + '-' + iIdx; // id stabil per TAHUN, dipakai untuk upload dokumen & skor
         flatAll.push({ sectionTitle: section.title, item });
       });
     });
@@ -2809,18 +3528,29 @@
       }
     });
 
+    // Catat nomor standar & judul standar per item (dipakai saat upload, supaya
+    // tercatat di Sheet dan bisa difilter manual meski file fisiknya campur di 1 folder).
+    groups.forEach(group => {
+      const standarNo = group[0].item.no;
+      const sectionTitle = group[0].sectionTitle;
+      group.forEach(f => {
+        f.item._standarNo = standarNo;
+        f.item._sectionTitle = sectionTitle;
+      });
+    });
+
     const filteredGroups = groups
       .map(g => g.filter(f => matchesSearch(f.item, f.sectionTitle)))
       .filter(g => g.length > 0);
     const isSearching = !!searchQuery;
 
     // Standar dengan nomor di rentang ini TIDAK dibatasi ITEMS_PER_PAGE agar
-    // sekelompok standar yang saling terkait (mis. 13-17, 18-24, 25-28, 29-33,
-    // 34-39, 41-43, 44-48, 57-62, dan 63-68) tetap berada di halaman yang sama. FORCE_BREAK_BEFORE_NO
+    // sekelompok standar yang saling terkait (mis. 9-14, 15-18, 19-24, 25-28,
+    // 29-33, 34-39, 41-43, 44-48, 57-62, dan 63-68) tetap berada di halaman yang sama. FORCE_BREAK_BEFORE_NO
     // memaksa halaman baru dimulai tepat sebelum nomor tersebut, terlepas dari
     // berapa banyak standar yang sudah terkumpul di halaman berjalan.
-    const NO_PAGE_LIMIT_RANGE = [13, 78];
-    const FORCE_BREAK_BEFORE_NO = new Set([13, 18, 25, 29, 34, 41, 45, 49, 57, 63, 69, 75]);
+    const NO_PAGE_LIMIT_RANGE = [9, 78];
+    const FORCE_BREAK_BEFORE_NO = new Set([9, 15, 19, 25, 29, 34, 41, 45, 49, 57, 63, 69, 75]);
     const isInNoLimitRange = (no) => no !== null && no >= NO_PAGE_LIMIT_RANGE[0] && no <= NO_PAGE_LIMIT_RANGE[1];
 
     function buildPages(groupsList) {
@@ -2870,9 +3600,80 @@
       // Hitung total baris <tr> dalam grup ini (1 per item + 1 tambahan tiap item yang punya formula)
       const totalRows = group.reduce((sum, f) => sum + 1 + (f.item.formula ? 1 : 0), 0);
 
-      // Tentukan teks kolom Elemen untuk grup ini (judul section + sub, muncul sekali per grup)
       const firstItem = group[0].item;
       const sectionTitle = group[0].sectionTitle;
+
+      if (currentYear === 2028) {
+        // Tahun 2028: judul standar (A./I./II./dst) dan sub-bagian (mis. "Indikator
+        // Kinerja Utama") ditampilkan sebagai baris tersendiri yang di-merge penuh
+        // (colspan seluruh kolom), persis seperti format tabel pada dokumen matriks
+        // aslinya — bukan digabung jadi satu sel di kolom "Elemen".
+        if (sectionTitle !== lastSection) {
+          sectionTitle.split('\n').forEach(line => {
+            if (line.trim()) {
+              html += `<tr class="section-row"><td colspan="10">${nl2br(line)}</td></tr>`;
+            }
+          });
+          lastSection = sectionTitle;
+          lastSub = null;
+        }
+        if (firstItem.sub && firstItem.sub !== lastSub) {
+          html += `<tr class="sub-row"><td colspan="10">${nl2br(firstItem.sub)}</td></tr>`;
+          lastSub = firstItem.sub;
+        }
+
+        group.forEach((f, gIdx) => {
+          const item = f.item;
+
+          html += '<tr>';
+          if (gIdx === 0) {
+            const rs = totalRows > 1 ? ` rowspan="${totalRows}"` : '';
+            html += `<td class="td-no"${rs}>${item.no !== null ? item.no : ''}</td>`;
+          }
+          // Kolom Kriteria TIDAK di-merge di tahun 2028 antar sub-bagian (I/II) —
+          // tiap sub-bagian tetap punya label kriterianya sendiri, sesuai tabel asli.
+          // TAPI jika item ini punya baris formula tambahan (baris ke-2 milik item
+          // yang sama, bukan sub-bagian lain), kolom Kriteria harus rowspan="2" juga,
+          // sama seperti Indikator/Dokumen/Skor Capaian. Tanpa ini, sel formula
+          // (colspan="5") kehilangan satu slot kolom dan geser ke kiri, nyangkut
+          // mulai dari kolom Elemen/Kriteria alih-alih dari kolom "Kriteria Penilaian".
+          html += `<td class="td-kriteria"${item.formula ? ' rowspan="2"' : ''}>${nl2br(item.kriteria || '')}</td>`;
+          html += `<td class="td-indikator"${item.formula ? ' rowspan="2"' : ''}>${nl2br(item.indikator)}</td>`;
+
+          if (item.segments) {
+            item.segments.forEach((seg, idx) => {
+              const cls = idx === 0 ? 'td-penilaian skor-4' : 'td-penilaian';
+              if (seg.span > 1) {
+                html += `<td colspan="${seg.span}" class="${cls} td-merged">${nl2br(seg.text)}</td>`;
+              } else {
+                html += `<td class="${cls}">${nl2br(seg.text)}</td>`;
+              }
+            });
+          } else {
+            html += `
+            <td class="td-penilaian skor-4">${nl2br(item.p4)}</td>
+            <td class="td-penilaian">${nl2br(item.p3)}</td>
+            <td class="td-penilaian">${nl2br(item.p2)}</td>
+            <td class="td-penilaian">${nl2br(item.p1)}</td>
+            <td class="td-penilaian">${nl2br(item.p0)}</td>`;
+          }
+
+          html += `
+            <td class="td-datadukung col-datadukung"${item.formula ? ' rowspan="2"' : ''}>${renderDataDukung(item)}</td>
+            <td class="td-skor col-skor"${item.formula ? ' rowspan="2"' : ''}>${renderSkorCell(item)}</td>
+          </tr>`;
+
+          if (item.formula) {
+            html += `<tr class="formula-row">
+              <td colspan="5" class="td-formula">${nl2br(item.formula)}</td>
+            </tr>`;
+          }
+        });
+        return;
+      }
+
+      // --- Tahun lainnya (mis. 2023): perilaku lama tetap dipertahankan, teks
+      // section + sub digabung jadi satu sel di kolom "Elemen". ---
       let elemenParts = [];
       if (sectionTitle !== lastSection) {
         elemenParts.push(sectionTitle);
@@ -2917,8 +3718,8 @@
         }
 
         html += `
-          <td class="td-datadukung col-datadukung"${item.formula ? ' rowspan="2"' : ''}>${renderDataDukung(item.datadukung)}</td>
-          <td class="td-skor col-skor"${item.formula ? ' rowspan="2"' : ''}><div class="skor-content"></div></td>
+          <td class="td-datadukung col-datadukung"${item.formula ? ' rowspan="2"' : ''}>${renderDataDukung(item)}</td>
+          <td class="td-skor col-skor"${item.formula ? ' rowspan="2"' : ''}>${renderSkorCell(item)}</td>
         </tr>`;
 
         if (item.formula) {
@@ -2940,9 +3741,15 @@
     } else {
       renderPagination(currentPage, totalPages);
     }
+
+    updateTotalSkorBar();
   }
 
-  renderTable(2023);
+  loadDocsLocalCache();
+  loadSkorData();
+  renderTable(2028);
+  loadUploadedDocs();
+  updateAdminBtn();
 
   /* ===================================================
      TOGGLE KOLOM SKOR CAPAIAN

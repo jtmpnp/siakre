@@ -698,8 +698,8 @@
       </div>
       <div class="year-group">
         <span class="year-label">Tahun:</span>
-        <button class="year-btn active" onclick="setYear(2023, this)">2023</button>
-        <button class="year-btn" onclick="setYear(2028, this)">2028</button>
+        <button class="year-btn active" onclick="setYear(2028, this)">2028</button>
+        <button class="year-btn" onclick="setYear(2023, this)">2023</button>
       </div>
       <button class="toggle-skor-btn" id="adminModeBtn" onclick="toggleAdminMode()" type="button" style="display:none">
         🔒 Mode Admin
@@ -3421,7 +3421,7 @@
     }
   }
 
-  let currentYear = 2023;
+  let currentYear = 2028;
   let searchQuery = '';
   let currentPage = 1;
   const ITEMS_PER_PAGE = 4; // jumlah kelompok/no. indikator per halaman (indikator + lanjutannya tidak dipisah halaman)
@@ -3747,7 +3747,7 @@
 
   loadDocsLocalCache();
   loadSkorData();
-  renderTable(2023);
+  renderTable(2028);
   loadUploadedDocs();
   updateAdminBtn();
 
