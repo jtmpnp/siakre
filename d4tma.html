@@ -1,4 +1,3 @@
-<!-- update -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -290,8 +289,12 @@
       font-size: .72rem; color: var(--gray-600);
       margin-bottom: .5rem;
     }
+    .scroll-hint { display: none; }
+    @media (max-width: 768px) {
+      .scroll-hint { display: flex; }
+    }
     .scroll-hint svg { width: 14px; height: 14px; stroke: var(--orange); fill: none; stroke-width: 2; }
-    .akred-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .68rem; table-layout: fixed; }
+    .akred-table { width: 100%; min-width: 1050px; border-collapse: separate; border-spacing: 0; font-size: .68rem; table-layout: fixed; }
     .akred-table th, .akred-table td {
       border: none;
       box-shadow: inset -1px -1px 0 0 #c8d3e6, inset 1px 1px 0 0 #c8d3e6;
@@ -708,6 +711,10 @@
     </div>
   </div>
 
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+    Geser tabel ke kanan untuk melihat kolom lainnya
+  </div>
   <div class="akred-table-wrap skor-collapsed" id="akredTableWrap">
     <table class="akred-table">
   <colgroup>
@@ -2877,6 +2884,30 @@
   // Dokumen hasil upload (dari Google Sheet via Apps Script), keyed by item._id
   let uploadedDocs = {};
 
+  // Cache lokal (localStorage) supaya dokumen yang sudah pernah dimuat bisa
+  // langsung tampil tanpa jeda loading saat halaman dibuka lagi. Data asli
+  // tetap dari server (Google Sheet) -- cache ini cuma untuk tampilan awal
+  // yang lebih instan, lalu tetap ditimpa begitu jawaban server datang.
+  const DOCS_STORAGE_KEY = 'pnp_jtm_docs_cache';
+
+  function loadDocsLocalCache() {
+    try {
+      const raw = localStorage.getItem(DOCS_STORAGE_KEY);
+      uploadedDocs = raw ? JSON.parse(raw) : {};
+    } catch (err) {
+      console.warn('Gagal memuat cache dokumen:', err);
+      uploadedDocs = {};
+    }
+  }
+
+  function saveDocsLocalCache() {
+    try {
+      localStorage.setItem(DOCS_STORAGE_KEY, JSON.stringify(uploadedDocs));
+    } catch (err) {
+      console.warn('Gagal menyimpan cache dokumen:', err);
+    }
+  }
+
   function renderDataDukung(item) {
     const items = item.datadukung || [];
     const extra = uploadedDocs[item._id] || [];
@@ -3382,6 +3413,7 @@
       const result = await res.json();
       if (result.success) {
         uploadedDocs = result.data || {};
+        saveDocsLocalCache();
         renderTable(currentYear);
       }
     } catch (err) {
@@ -3713,6 +3745,7 @@
     updateTotalSkorBar();
   }
 
+  loadDocsLocalCache();
   loadSkorData();
   renderTable(2023);
   loadUploadedDocs();
