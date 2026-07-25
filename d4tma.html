@@ -2932,7 +2932,11 @@
     return currentYear + '::' + itemId;
   }
 
-  function loadSkorData() {
+  // localStorage di sini cuma dipakai sbg CACHE lokal (biar tampilan langsung
+  // ada isinya sebelum server selesai dijawab). Sumber data yang sebenarnya
+  // ada di Google Sheet lewat Apps Script (sama seperti dokumen), supaya
+  // skor yang diisi tampil sama di semua akun/browser/perangkat.
+  function loadSkorLocalCache() {
     try {
       const raw = localStorage.getItem(SKOR_STORAGE_KEY);
       skorData = raw ? JSON.parse(raw) : {};
@@ -2942,11 +2946,32 @@
     }
   }
 
-  function saveSkorData() {
+  function saveSkorLocalCache() {
     try {
       localStorage.setItem(SKOR_STORAGE_KEY, JSON.stringify(skorData));
     } catch (err) {
-      console.warn('Gagal menyimpan skor:', err);
+      console.warn('Gagal menyimpan skor ke cache lokal:', err);
+    }
+  }
+
+  // Dipanggil sekali saat halaman dibuka: tampilkan dulu cache lokal (kalau
+  // ada), lalu tarik data terbaru dari server supaya selalu sinkron dengan
+  // apa yang sudah diisi lewat browser/akun lain.
+  async function loadSkorData() {
+    loadSkorLocalCache();
+
+    if (!uploadEnabled) return;
+    try {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL + '?action=getSkor', { method: 'GET' });
+      const result = await res.json();
+      if (result.success) {
+        skorData = result.data || {};
+        saveSkorLocalCache();
+        updateTotalSkorBar();
+        renderTable(currentYear);
+      }
+    } catch (err) {
+      console.warn('Gagal memuat skor dari server:', err);
     }
   }
 
@@ -2955,15 +2980,42 @@
     return (v === undefined || v === null || v === '') ? null : Number(v);
   }
 
-  function setSkorValue(itemId, value) {
+  async function setSkorValue(itemId, value) {
     const key = skorKey(itemId);
+    const tahunSaatIni = currentYear;
+    const password = getAdminPassword('Masukkan password admin untuk menyimpan skor:');
+    if (!password) { renderTable(currentYear); return; } // batal -> kembalikan tampilan dropdown ke nilai semula
+    updateAdminBtn();
+
+    // Update tampilan dulu supaya terasa responsif, baru dikirim ke server.
     if (value === '' || value === null || value === undefined) {
       delete skorData[key];
     } else {
       skorData[key] = Number(value);
     }
-    saveSkorData();
+    saveSkorLocalCache();
     updateTotalSkorBar();
+
+    try {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'setSkor',
+          password: password,
+          itemId: itemId,
+          tahun: tahunSaatIni,
+          value: (value === '' || value === null || value === undefined) ? '' : Number(value)
+        })
+      });
+      const result = await res.json();
+      if (!result.success) {
+        if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); }
+        alert('Gagal menyimpan skor ke server: ' + (result.error || 'tidak diketahui') + '\nPerubahan baru tersimpan sementara di browser ini, coba isi ulang.');
+      }
+    } catch (err) {
+      alert('Gagal menyimpan skor ke server: ' + err.message + '\nPerubahan baru tersimpan sementara di browser ini, coba isi ulang.');
+    }
   }
 
   const SKOR_OPTIONS = [4, 3, 2, 1, 0];
