@@ -173,7 +173,7 @@
 
     /* ===== TABLE ===== */
     .doc-table-wrap { width: 100%; }
-    .doc-table { width: 100%; border-collapse: collapse; }
+    .doc-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     @media (max-width: 640px) {
       .doc-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .doc-table { min-width: 560px; }
@@ -185,7 +185,12 @@
       text-align: left; padding: .75rem 1rem; background: var(--gray-50);
     }
     .doc-table thead th:first-child { border-radius: 8px 0 0 8px; width: 60px; }
-    .doc-table thead th:last-child { border-radius: 0 8px 8px 0; width: 180px; }
+    .doc-table thead th:nth-child(2) { width: 55%; }
+    .doc-table thead th:nth-child(3) { text-align: left; }
+    .doc-table tbody td:nth-child(3) { text-align: left; padding-left: 1.5rem; }
+    .doc-year { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--navy); font-size: .85rem; }
+    .doc-table thead th:nth-child(4) { width: 180px; }
+    .doc-table thead th:last-child { border-radius: 0 8px 8px 0; }
     .doc-table tbody tr { border-bottom: 1px solid var(--gray-100); transition: background .15s; }
     .doc-table tbody tr:last-child { border-bottom: none; }
     .doc-table tbody tr:hover { background: var(--gray-50); }
@@ -194,7 +199,7 @@
     .doc-name-cell { display: flex; align-items: center; gap: .75rem; }
     .doc-file-icon { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .doc-file-icon svg { width: 22px; height: 22px; stroke: var(--orange); fill: none; stroke-width: 1.8; }
-    .doc-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .85rem; font-weight: 600; color: var(--navy); }
+    .doc-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .85rem; font-weight: 600; color: var(--navy); overflow-wrap: break-word; }
     .doc-desc { font-size: .78rem; color: var(--gray-600); line-height: 1.5; }
     .doc-date { font-size: .78rem; color: var(--gray-600); white-space: nowrap; }
     .action-btns { display: flex; gap: .5rem; align-items: center; }
@@ -402,6 +407,7 @@
       <tr>
         <th>No.</th>
         <th>Nama Dokumen</th>
+        <th>Tahun</th>
         <th>Aksi</th>
       </tr>
     </thead>
@@ -413,6 +419,7 @@
             <div class="doc-file-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
             <span class="doc-name">Pedoman Penilaian Instrumen LAM Teknik</span>
           </div>
+        <td><span class="doc-year">2025</span></td>
         <td>
           <div class="action-btns">
             <a href="https://drive.google.com/file/d/1k_LlpauDB8Kh4Cvc-Hh1IsAmlSU506-t/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
@@ -427,6 +434,7 @@
             <div class="doc-file-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
             <span class="doc-name">Naskah Akademik Instrumen LAM Teknik</span>
           </div>
+        <td><span class="doc-year">2025</span></td>
         <td>
           <div class="action-btns">
             <a href="https://drive.google.com/file/d/17qElELM6bSEiHp1vtLsZz1VTcdFlUIoJ/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
@@ -441,6 +449,7 @@
             <div class="doc-file-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
             <span class="doc-name">Template LKPS Perpanjangan LAM Teknik (Seluruh Jenjang)</span>
           </div>
+        <td><span class="doc-year">2025</span></td>
         <td>
           <div class="action-btns">
             <a href="https://docs.google.com/spreadsheets/d/1bPh_Bgp2dOplDhUE8AEdrdjJpSteKesD/edit?usp=sharing" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
@@ -453,12 +462,13 @@
         <td>
           <div class="doc-name-cell">
             <div class="doc-file-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <span class="doc-name">Matrik Penilaian LED dan LKPS Diploma Tiga APS Akademik dan Vokasi Teknik</span>
+            <span class="doc-name">Matrik Penilaian LKPS Sarjana Terapan Perpanjangan APS Akademik & Vokasi</span>
           </div>
+        <td><span class="doc-year">2025</span></td>
         <td>
           <div class="action-btns">
-            <a href="https://drive.google.com/file/d/1yppD2frqXPrmQyV-5_O7TRkEydwMXDUa/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
-            <a href="https://drive.google.com/uc?export=download&id=1yppD2frqXPrmQyV-5_O7TRkEydwMXDUa" class="btn-download"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download</a>
+            <a href="https://drive.google.com/file/d/1irXYj9jPWPn2fXaTAFaHmcRKJxhjtRgu/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
+            <a href="https://drive.google.com/uc?export=download&id=1irXYj9jPWPn2fXaTAFaHmcRKJxhjtRgu" class="btn-download"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download</a>
           </div>
         </td>
       </tr>
@@ -467,12 +477,13 @@
         <td>
           <div class="doc-name-cell">
             <div class="doc-file-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <span class="doc-name">Matrik Penilaian LED dan LKPS Sarjana Terapan APS Akademik dan Vokasi Teknik</span>
+            <span class="doc-name">Matrik Penilaian LKPS Diploma Tiga Perpanjangan APS Akademik dan Vokasi</span>
           </div>
+        <td><span class="doc-year">2025</span></td>
         <td>
           <div class="action-btns">
-            <a href="https://drive.google.com/file/d/1uhyYxamh7M6AV2XwtyG6JJ5k9U7JkBkB/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
-            <a href="https://drive.google.com/uc?export=download&id=1uhyYxamh7M6AV2XwtyG6JJ5k9U7JkBkB" class="btn-download"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download</a>
+            <a href="https://drive.google.com/file/d/1Nd3kGbbpWPFMa4kejbPKxOIcZFGzULry/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
+            <a href="https://drive.google.com/uc?export=download&id=1Nd3kGbbpWPFMa4kejbPKxOIcZFGzULry" class="btn-download"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download</a>
           </div>
         </td>
       </tr>
@@ -481,12 +492,13 @@
         <td>
           <div class="doc-name-cell">
             <div class="doc-file-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <span class="doc-name">Panduan Penyusunan Laporan Evaluasi Diri APS Akademik dan Vokasi</span>
+            <span class="doc-name">Matrik Penilaian LED dan LKPS Diploma Tiga APS Akademik dan Vokasi Teknik</span>
           </div>
+        <td><span class="doc-year">2021</span></td>
         <td>
           <div class="action-btns">
-            <a href="https://drive.google.com/file/d/1wr3FMoAzk6iXMORC2kMKCAH-ZfaveMMg/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
-            <a href="https://drive.google.com/uc?export=download&id=1wr3FMoAzk6iXMORC2kMKCAH-ZfaveMMg" class="btn-download"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download</a>
+            <a href="https://drive.google.com/file/d/1yppD2frqXPrmQyV-5_O7TRkEydwMXDUa/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
+            <a href="https://drive.google.com/uc?export=download&id=1yppD2frqXPrmQyV-5_O7TRkEydwMXDUa" class="btn-download"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download</a>
           </div>
         </td>
       </tr>
@@ -495,8 +507,39 @@
         <td>
           <div class="doc-name-cell">
             <div class="doc-file-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <span class="doc-name">Matrik Penilaian LED dan LKPS Sarjana Terapan APS Akademik dan Vokasi Teknik</span>
+          </div>
+        <td><span class="doc-year">2021</span></td>
+        <td>
+          <div class="action-btns">
+            <a href="https://drive.google.com/file/d/1uhyYxamh7M6AV2XwtyG6JJ5k9U7JkBkB/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
+            <a href="https://drive.google.com/uc?export=download&id=1uhyYxamh7M6AV2XwtyG6JJ5k9U7JkBkB" class="btn-download"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download</a>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="row-num">08</span></td>
+        <td>
+          <div class="doc-name-cell">
+            <div class="doc-file-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <span class="doc-name">Panduan Penyusunan Laporan Evaluasi Diri APS Akademik dan Vokasi</span>
+          </div>
+        <td><span class="doc-year">2021</span></td>
+        <td>
+          <div class="action-btns">
+            <a href="https://drive.google.com/file/d/1wr3FMoAzk6iXMORC2kMKCAH-ZfaveMMg/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
+            <a href="https://drive.google.com/uc?export=download&id=1wr3FMoAzk6iXMORC2kMKCAH-ZfaveMMg" class="btn-download"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download</a>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="row-num">09</span></td>
+        <td>
+          <div class="doc-name-cell">
+            <div class="doc-file-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
             <span class="doc-name">Panduan Penyusunan dan Laporan Kinerja Program Studi APS Akademik dan Vokasi</span>
           </div>
+        <td><span class="doc-year">2021</span></td>
         <td>
           <div class="action-btns">
             <a href="https://drive.google.com/file/d/1wAEZUFk1O_dojJno21S-uJp1DQyUVGwp/view" target="_blank" class="btn-lihat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Lihat</a>
