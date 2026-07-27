@@ -875,8 +875,22 @@ document.addEventListener('click', function(e) {
     return Number(n || 0).toLocaleString('id-ID');
   }
 
-  const todayStr  = new Date().toISOString().slice(0, 10);
-  const STAMP_KEY = 'pnp_jtm_last_visit_date_v4'; // "stempel" tanggal kunjungan terakhir di browser ini
+  // PENTING: jangan pakai new Date().toISOString() untuk menentukan "hari ini".
+  // toISOString() selalu memakai zona UTC, sedangkan pengunjung situs ini
+  // berada di WIB (UTC+7). Akibatnya tanggal baru dianggap "berganti" jam
+  // 07:00 pagi WIB (bukan jam 00:00), sehingga dini hari counter "Pengunjung
+  // Hari Ini" masih menampilkan angka kemarin. Di bawah ini kita hitung
+  // tanggal berdasarkan zona waktu Asia/Jakarta secara eksplisit.
+  function tanggalWIB() {
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta',
+      year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+    return fmt.format(new Date()); // hasil format: YYYY-MM-DD
+  }
+
+  const todayStr  = tanggalWIB();
+  const STAMP_KEY = 'pnp_jtm_last_visit_date_v5'; // versi key dinaikkan supaya stempel lama (yg salah, berbasis UTC) tidak dipakai lagi
 
   // Deteksi apakah halaman ini sedang dibuka dari lingkungan development
   // (misalnya Live Server di VSCode, atau localhost lainnya). Kalau ya,
