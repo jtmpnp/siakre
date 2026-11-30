@@ -2362,11 +2362,11 @@
     ]
   },
   {
-    "title": "II. Akuntabilitas\n2.1. Tata Pamong dan Tata Kelola",
+    "title": "II. Akuntabilitas\nTata Pamong, Tata Kelola, kerja sama dan Keuangan (Indikator Kinerja Utama)\n2.1. Tata Pamong dan Tata Kelola",
     "items": [
       {
         "no": 4,
-        "sub": "Tata Pamong, Tata Kelola, kerja sama dan Keuangan (Indikator Kinerja Utama)",
+        "sub": null,
         "kriteria": "Sistem tata pamong\n\nSkor = ((I x 2)+ (II)) / 3",
         "indikator": "I. Kelengkapan struktur organisasi dan kebijakan operasional yang berpedoman pada statuta Perguruan Tinggi yang digunakan.",
         "p4": "Sistem tata pamong UPPS yang mencakup:\n(1) Tersedianya statuta Perguruan Tinggi yang mengatur struktur organisasi dan kebijakan operasional;\n(2) Tersedianya kewenangan dan tugas yang dijalankan secara efektif;\n(3) Bukti sahih pelaksanaan struktur organisasi dan kebijakan operasional;\n(4) aras kewenangan organ pokok dijalankan secara efektif untuk mendukung perkembangan jangka panjang.",
@@ -2380,7 +2380,7 @@
       },
       {
         "no": null,
-        "sub": "Tata Pamong, Tata Kelola, kerja sama dan Keuangan (Indikator Kinerja Utama)",
+        "sub": null,
         "kriteria": "",
         "indikator": "II. Perwujudan Good University Governance mengacu pada sistem tata kelola yang efektif, transparan, dan akuntabel.",
         "p4": "UPPS dikelola secara efektif, transparan dan akuntabel dalam mendukung kualitas akademik, menciptakan lingkungan yang kondusif, dan memaksimalkan dampak positif bagi seluruh pemangku kepentingan internal dan eksternal.",
@@ -2394,7 +2394,7 @@
       },
       {
         "no": 5,
-        "sub": "Tata Pamong, Tata Kelola, kerja sama dan Keuangan (Indikator Kinerja Utama)",
+        "sub": null,
         "kriteria": "Komitmen pimpinan dan kemampuan manajerial\n\nSkor = (I + (2 x II)) / 3",
         "indikator": "I. Pimpinan UPPS memiliki komitmen pada:\n(1) Visi dan tujuan organisasi;\n(2) Integritas dan transparansi;\n(3) Pengembangan sumber daya.",
         "p4": "Pimpinan UPPS memiliki komitmen pada butir (1), (2), dan (3).",
@@ -2408,7 +2408,7 @@
       },
       {
         "no": null,
-        "sub": "Tata Pamong, Tata Kelola, kerja sama dan Keuangan (Indikator Kinerja Utama)",
+        "sub": null,
         "kriteria": "",
         "indikator": "II. Kemampuan manajerial pimpinan UPPS",
         "p4": "Pimpinan UPPS memiliki kemampuan dalam:\n(1) Kepemimpinan;\n(2) Pengambilan keputusan;\n(3) Manajemen konflik yang memberikan dampak positif bagi organisasi.",
@@ -4716,7 +4716,9 @@
         if (sectionTitle !== lastSection) {
           sectionTitle.split('\n').forEach(line => {
             if (line.trim()) {
-              html += `<tr class="section-row"><td colspan="10">${nl2br(line)}</td></tr>`;
+              // Baris yang bukan judul bernomor (A./I./2.1. dst) = sub-bagian -> gaya biru muda
+              const isHeading = /^(A\.|B\.|[IVX]+\.|\d+\.\d+\.)/.test(line.trim());
+              html += `<tr class="${isHeading ? 'section-row' : 'sub-row'}"><td colspan="10">${nl2br(line)}</td></tr>`;
             }
           });
           lastSection = sectionTitle;
