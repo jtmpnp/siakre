@@ -499,8 +499,8 @@
     .lkp-strip-head .lkp-count b { color: #1f7a43; }
     .lkp-strip-scroll { overflow-x: auto; }
     .lkp-rows { display: flex; flex-direction: column; gap: 4px; }
-    .lkp-row { display: grid; gap: 4px; }
-    .lkp-chip { display: flex; align-items: center; justify-content: center; gap: 3px; height: 30px; border-radius: 6px; background: var(--white); border: 1px solid var(--gray-100); color: var(--gray-400); font-size: .78rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .lkp-row { display: grid; gap: 3px; }
+    .lkp-chip { display: flex; align-items: center; justify-content: center; gap: 2px; height: 30px; border-radius: 6px; background: var(--white); border: 1px solid var(--gray-100); color: var(--gray-400); font-size: .78rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; }
     .lkp-chip .c { width: 12px; font-size: .85rem; line-height: 1; }
     .lkp-chip.is-done { background: #e6f6ec; border-color: #9fd8b3; color: #1f7a43; }
 
@@ -755,7 +755,7 @@
     <col style="width:10.5%">  <!-- Skor 1 -->
     <col style="width:10.5%">  <!-- Skor 0 -->
     <col class="col-datadukung" style="width:14.3%">  <!-- Dokumen (LKPS/Data Dukung) -->
-    <col class="col-lengkap" style="width:4.5%">  <!-- Keterangan: tandai dokumen lengkap -->
+    <col class="col-lengkap" style="width:4.5%">  <!-- Ceklis Dokumen: tandai dokumen lengkap -->
     <col class="col-skor" style="width:5%">     <!-- Skor Capaian (dipindah ke ujung kanan) -->
   </colgroup>
   <thead>
@@ -765,7 +765,7 @@
           <th rowspan="2" class="th-indikator">Indikator</th>
           <th colspan="5" class="penilaian-head">Kriteria Penilaian</th>
           <th rowspan="2" class="th-datadukung col-datadukung">Dokumen<br>(LKPS / Data Dukung)</th>
-          <th rowspan="2" class="th-lengkap">Keterangan</th>
+          <th rowspan="2" class="th-lengkap">Ceklis<br>Dokumen</th>
           <th rowspan="2" class="th-skor col-skor" id="thSkorCapaian" onclick="toggleSkor()">
             <span class="th-inner">
               <span class="skor-content"><span style="white-space:nowrap">Skor</span><br><span style="white-space:nowrap">Capaian</span></span>
@@ -3145,10 +3145,10 @@
     (data[currentYear] || []).forEach(sec => sec.items.forEach(it => {
       if (it.no !== null && it.no !== undefined && nos.indexOf(it.no) === -1) nos.push(it.no);
     }));
-    const PER_ROW = 25; // maksimal 25 nomor per baris, ukuran kotak selalu sama
+    const PER_ROW = 30; // maksimal 30 nomor per baris, ukuran kotak selalu sama
     let done = 0, html = '';
     for (let start = 0; start < nos.length; start += PER_ROW) {
-      html += `<div class="lkp-row" style="grid-template-columns:repeat(${PER_ROW}, minmax(34px, 1fr))">`;
+      html += `<div class="lkp-row" style="grid-template-columns:repeat(${PER_ROW}, minmax(30px, 1fr))">`;
       nos.slice(start, start + PER_ROW).forEach(no => {
         const ok = isLengkap(no);
         if (ok) done++;
