@@ -4120,9 +4120,10 @@
   async function setSkorValue(itemId, value) {
     const key = skorKey(itemId);
     const tahunSaatIni = currentYear;
-    const password = getAdminPassword('Masukkan password admin untuk menyimpan skor:');
+    const password = await getAdminPassword('Masukkan password admin untuk menyimpan skor:');
     if (!password) { renderTable(currentYear); return; } // batal -> kembalikan tampilan dropdown ke nilai semula
     updateAdminBtn();
+  adminWasUnlocked = isAdminUnlocked();
 
     // Update tampilan dulu supaya terasa responsif, baru dikirim ke server.
     if (value === '' || value === null || value === undefined) {
@@ -4236,32 +4237,144 @@
     return !!pwd && sha256Hex(pwd) === ADMIN_PASSWORD_HASH;
   }
 
-  // Password admin (yang SUDAH terverifikasi) disimpan sementara di sessionStorage
-  // supaya tidak perlu diketik ulang selama tab terbuka. Hilang saat tab ditutup.
-  function getAdminPassword(promptText) {
-    const cached = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    if (cached && isAdminPasswordValid(cached)) return cached;
-    sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    const pwd = window.prompt(promptText);
-    if (pwd === null) return null;          // dibatalkan
-    if (!pwd) return '';                    // kosong
-    if (!isAdminPasswordValid(pwd)) {
-      alert('Password salah! Password admin untuk ' + ADMIN_PRODI_NAME + ' tidak cocok. Mode admin tidak diaktifkan.');
+  // ===== Sesi admin: bertahan 8 jam, walau tab/browser ditutup =====
+  // Disimpan di localStorage (bukan sessionStorage), lengkap dengan waktu kedaluwarsa.
+  // Hilang otomatis kalau: sudah lewat 8 jam, klik "Keluar mode admin", atau cache/data
+  // situs dihapus dari browser.
+  const ADMIN_SESSION_HOURS = 8;
+  const ADMIN_SESSION_MS = ADMIN_SESSION_HOURS * 60 * 60 * 1000;
+  let adminMemSession = null; // cadangan kalau localStorage diblokir browser
+
+  function readAdminSession() {
+    let s = null;
+    try {
+      const raw = localStorage.getItem(ADMIN_SESSION_KEY);
+      s = raw ? JSON.parse(raw) : null;
+    } catch (e) { s = adminMemSession; }
+    if (!s && adminMemSession) s = adminMemSession;
+    if (!s || !s.pwd || !s.exp || Date.now() >= s.exp || !isAdminPasswordValid(s.pwd)) {
+      if (s) clearAdminPassword();
       return null;
     }
-    sessionStorage.setItem(ADMIN_SESSION_KEY, pwd);
+    return s;
+  }
+
+  function saveAdminSession(pwd) {
+    const s = { pwd: pwd, exp: Date.now() + ADMIN_SESSION_MS };
+    adminMemSession = s;
+    try { localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(s)); }
+    catch (e) { console.warn('Gagal menyimpan sesi admin:', e); }
+  }
+
+  // ===== Kotak input password (tersamar bintang, ada tombol mata) =====
+  function askAdminPasswordModal(promptText) {
+    return new Promise(function (resolve) {
+      if (!document.getElementById('adminPwdStyle')) {
+        const st = document.createElement('style');
+        st.id = 'adminPwdStyle';
+        st.textContent =
+          '.apw-overlay{position:fixed;inset:0;background:rgba(15,28,50,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px}' +
+          '.apw-box{background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(15,28,50,.35);width:100%;max-width:400px;padding:22px 22px 18px;font-family:inherit}' +
+          '.apw-title{font-weight:700;color:#1a2b4a;font-size:1rem;margin:0 0 4px}' +
+          '.apw-text{font-size:.85rem;color:#4b5563;margin:0 0 14px;line-height:1.45}' +
+          '.apw-row{position:relative}' +
+          '.apw-input{width:100%;box-sizing:border-box;padding:10px 44px 10px 12px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:1rem;outline:none}' +
+          '.apw-input:focus{border-color:#e85c1a;box-shadow:0 0 0 3px rgba(232,92,26,.15)}' +
+          '.apw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;cursor:pointer;font-size:1.15rem;padding:4px 8px;line-height:1;color:#475569}' +
+          '.apw-err{color:#b91c1c;font-size:.82rem;min-height:1.1em;margin:8px 0 0}' +
+          '.apw-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}' +
+          '.apw-btn{border:0;border-radius:9px;padding:9px 18px;font-size:.9rem;font-weight:600;cursor:pointer}' +
+          '.apw-cancel{background:#e5e7eb;color:#1f2937}' +
+          '.apw-ok{background:#1a2b4a;color:#fff}.apw-ok:hover{background:#e85c1a}';
+        document.head.appendChild(st);
+      }
+      const overlay = document.createElement('div');
+      overlay.className = 'apw-overlay';
+      overlay.innerHTML =
+        '<div class="apw-box" role="dialog" aria-modal="true" aria-labelledby="apwTitle">' +
+          '<p class="apw-title" id="apwTitle">Password Admin – ' + ADMIN_PRODI_NAME + '</p>' +
+          '<p class="apw-text"></p>' +
+          '<div class="apw-row">' +
+            '<input type="password" class="apw-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Masukkan password">' +
+            '<button type="button" class="apw-eye" title="Tampilkan password" aria-label="Tampilkan password">\uD83D\uDC41</button>' +
+          '</div>' +
+          '<p class="apw-err" role="alert"></p>' +
+          '<div class="apw-actions">' +
+            '<button type="button" class="apw-btn apw-cancel">Batal</button>' +
+            '<button type="button" class="apw-btn apw-ok">Masuk</button>' +
+          '</div>' +
+        '</div>';
+      overlay.querySelector('.apw-text').textContent = promptText || '';
+      document.body.appendChild(overlay);
+
+      const input = overlay.querySelector('.apw-input');
+      const eye = overlay.querySelector('.apw-eye');
+      const err = overlay.querySelector('.apw-err');
+
+      function close(val) {
+        document.removeEventListener('keydown', onKey, true);
+        overlay.remove();
+        resolve(val);
+      }
+      function submit() {
+        const v = input.value;
+        if (!v) { err.textContent = 'Password wajib diisi.'; input.focus(); return; }
+        if (!isAdminPasswordValid(v)) {
+          err.textContent = 'Password salah untuk ' + ADMIN_PRODI_NAME + '. Coba lagi.';
+          input.value = '';
+          input.focus();
+          return;
+        }
+        close(v);
+      }
+      function onKey(ev) {
+        if (ev.key === 'Escape') { ev.preventDefault(); close(null); }
+        else if (ev.key === 'Enter' && overlay.contains(document.activeElement)) { ev.preventDefault(); submit(); }
+      }
+      eye.addEventListener('click', function () {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        eye.textContent = show ? '\uD83D\uDE48' : '\uD83D\uDC41';
+        eye.title = show ? 'Sembunyikan password' : 'Tampilkan password';
+        eye.setAttribute('aria-label', eye.title);
+        input.focus();
+      });
+      overlay.querySelector('.apw-cancel').addEventListener('click', function () { close(null); });
+      overlay.querySelector('.apw-ok').addEventListener('click', submit);
+      overlay.addEventListener('mousedown', function (ev) { if (ev.target === overlay) close(null); });
+      document.addEventListener('keydown', onKey, true);
+      setTimeout(function () { input.focus(); }, 30);
+    });
+  }
+
+  // Mengembalikan password yang sudah TERVERIFIKASI, atau null kalau dibatalkan.
+  // Kalau sesi 8 jam masih aktif, tidak menanyakan password lagi.
+  async function getAdminPassword(promptText) {
+    const sess = readAdminSession();
+    if (sess) return sess.pwd;
+    const pwd = await askAdminPasswordModal(promptText);
+    if (!pwd) return null;
+    saveAdminSession(pwd);
     return pwd;
   }
 
   function clearAdminPassword() {
-    sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    sessionStorage.removeItem('adminPassword');
+    adminMemSession = null;
+    try { localStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); sessionStorage.removeItem('adminPassword'); } catch (e) {}
   }
 
   function isAdminUnlocked() {
-    const cached = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    return !!cached && isAdminPasswordValid(cached);
+    return !!readAdminSession();
   }
+
+  // Cek tiap menit: kalau sesi 8 jam habis, kembalikan tampilan ke mode admin nonaktif.
+  let adminWasUnlocked = false;
+  setInterval(function () {
+    const now = isAdminUnlocked();
+    if (adminWasUnlocked && !now) { updateAdminBtn(); renderTable(currentYear); }
+    adminWasUnlocked = now;
+  }, 60 * 1000);
 
   function updateAdminBtn() {
     const btn = document.getElementById('adminModeBtn');
@@ -4270,27 +4383,30 @@
     btn.textContent = isAdminUnlocked() ? '🔓 Mode Admin Aktif' : '🔒 Mode Admin Nonaktif';
   }
 
-  function toggleAdminMode() {
+  async function toggleAdminMode() {
     if (isAdminUnlocked()) {
       if (confirm('Keluar dari mode admin? Tombol hapus dokumen akan disembunyikan lagi.')) {
         clearAdminPassword();
         updateAdminBtn();
+  adminWasUnlocked = isAdminUnlocked();
         renderTable(currentYear);
       }
       return;
     }
-    const pwd = getAdminPassword('Masukkan password admin untuk mengaktifkan mode admin (upload/hapus dokumen):');
+    const pwd = await getAdminPassword('Masukkan password admin untuk mengaktifkan mode admin (upload/hapus dokumen):');
     if (!pwd) return;
     updateAdminBtn();
+  adminWasUnlocked = isAdminUnlocked();
     renderTable(currentYear);
   }
 
   // Diklik lewat tombol "+ Upload dokumen": minta password DULU,
   // baru file explorer dibuka kalau password sudah diisi.
-  function startUpload(itemId, standarNo, sectionTitle) {
-    const password = getAdminPassword('Masukkan password admin untuk mengunggah dokumen:');
+  async function startUpload(itemId, standarNo, sectionTitle) {
+    const password = await getAdminPassword('Masukkan password admin untuk mengunggah dokumen:');
     if (!password) return; // batal atau kosong -> file explorer tidak dibuka
     updateAdminBtn();
+  adminWasUnlocked = isAdminUnlocked();
     const fileInput = document.getElementById('file-input-' + itemId);
     if (fileInput) fileInput.click();
   }
@@ -4385,9 +4501,10 @@
   // URL-nya (misalnya link Google Spreadsheet), lalu judulnya, baru disimpan
   // ke Sheet -- tanpa upload file apapun ke Drive.
   async function addLinkDokumen(itemId, standarNo, sectionTitle) {
-    const password = getAdminPassword('Masukkan password admin untuk menambahkan link:');
+    const password = await getAdminPassword('Masukkan password admin untuk menambahkan link:');
     if (!password) return;
     updateAdminBtn();
+  adminWasUnlocked = isAdminUnlocked();
 
     const url = window.prompt('Masukkan URL link (contoh: link Google Spreadsheet):');
     if (url === null) return; // batal
@@ -4422,6 +4539,7 @@
         uploadedDocs[itemId].push({ docId: result.docId, nama: result.nama, link: result.link });
         if (statusEl) statusEl.textContent = ' Link berhasil ditambahkan.';
         updateAdminBtn();
+  adminWasUnlocked = isAdminUnlocked();
         renderTable(currentYear);
       } else {
         if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); renderTable(currentYear); }
@@ -4449,7 +4567,7 @@
     if (docTitle === null) { inputEl.value = ''; return; } // batal
     const finalTitle = docTitle.trim() || file.name;
 
-    const password = getAdminPassword('Masukkan password admin untuk mengunggah dokumen:');
+    const password = await getAdminPassword('Masukkan password admin untuk mengunggah dokumen:');
     if (password === null) { inputEl.value = ''; return; } // batal
     if (!password) {
       if (statusEl) statusEl.textContent = ' Password wajib diisi.';
@@ -4491,6 +4609,7 @@
         finishDocProgress(itemId, true);
         if (statusEl) statusEl.textContent = ' Berhasil diunggah.';
         updateAdminBtn();
+  adminWasUnlocked = isAdminUnlocked();
         setTimeout(() => renderTable(currentYear), 500);
       } else {
         finishDocProgress(itemId, false);
@@ -4507,7 +4626,7 @@
   }
 
   async function renameDokumen(itemId, docId, currentNama) {
-    const password = getAdminPassword('Masukkan password admin untuk mengubah judul dokumen:');
+    const password = await getAdminPassword('Masukkan password admin untuk mengubah judul dokumen:');
     if (password === null) return; // batal
     if (!password) { alert('Password wajib diisi.'); return; }
 
@@ -4529,6 +4648,7 @@
           if (doc) doc.nama = result.nama;
         }
         updateAdminBtn();
+  adminWasUnlocked = isAdminUnlocked();
         renderTable(currentYear);
       } else {
         if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); renderTable(currentYear); }
@@ -4542,7 +4662,7 @@
   async function deleteDokumen(itemId, docId) {
     if (!confirm('Yakin mau menghapus dokumen ini? Tindakan ini tidak bisa dibatalkan.')) return;
 
-    const password = getAdminPassword('Masukkan password admin untuk menghapus dokumen:');
+    const password = await getAdminPassword('Masukkan password admin untuk menghapus dokumen:');
     if (password === null) return; // batal
     if (!password) { alert('Password wajib diisi.'); return; }
 
@@ -4920,6 +5040,7 @@
   renderTable(2028);
   loadUploadedDocs();
   updateAdminBtn();
+  adminWasUnlocked = isAdminUnlocked();
 
   /* ===================================================
      TOGGLE KOLOM SKOR CAPAIAN
