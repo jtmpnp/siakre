@@ -532,7 +532,9 @@
     .footer-col a:hover { color: var(--orange-lt); }
     .footer-contact-item { display: flex; align-items: flex-start; gap: .5rem; font-size: .76rem; color: #7fa0bc; margin-bottom: .4rem; line-height: 1.4; }
     .footer-contact-item svg { width: 13px; height: 13px; stroke: var(--orange); fill: none; stroke-width: 1.8; flex-shrink: 0; margin-top: 2px; }
-    .footer-bottom { border-top: 1px solid #1e3a60; padding-top: 1.1rem; text-align: center; font-size: .73rem; color: #4a6580; }
+    .footer-bottom { border-top: 1px solid #1e3a60; padding-top: 1.1rem; text-align: center; font-size: .73rem; color: #a9bdd0; line-height: 1.6; }
+    .footer-bottom .fb-bold { font-weight: 700; color: #c5d3e0; }
+    .footer-bottom .fb-small { font-size: .66rem; color: #8aa0b5; margin-top: .15rem; }
 
     @media (max-width: 768px) {
       .hero { grid-template-columns: 1fr; min-height: auto; }
@@ -834,7 +836,12 @@
       </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Politeknik Negeri Padang. All rights reserved.</div>
+  <div class="footer-bottom">
+    <div class="fb-line fb-bold">© 2026 Fauziah Hanum</div>
+    <div class="fb-line">Designed &amp; Developed by Fauziah Hanum — Arsiparis Terampil</div>
+    <div class="fb-line">Jurusan Teknik Mesin — Politeknik Negeri Padang</div>
+    <div class="fb-line fb-small">All Rights Reserved.</div>
+  </div>
 </footer>
 
 <script>
@@ -3145,10 +3152,10 @@
     (data[currentYear] || []).forEach(sec => sec.items.forEach(it => {
       if (it.no !== null && it.no !== undefined && nos.indexOf(it.no) === -1) nos.push(it.no);
     }));
-    const PER_ROW = 30; // maksimal 30 nomor per baris, ukuran kotak selalu sama
+    const PER_ROW = 35; // maksimal 35 nomor per baris, ukuran kotak selalu sama
     let done = 0, html = '';
     for (let start = 0; start < nos.length; start += PER_ROW) {
-      html += `<div class="lkp-row" style="grid-template-columns:repeat(${PER_ROW}, minmax(30px, 1fr))">`;
+      html += `<div class="lkp-row" style="grid-template-columns:repeat(${PER_ROW}, minmax(26px, 1fr))">`;
       nos.slice(start, start + PER_ROW).forEach(no => {
         const ok = isLengkap(no);
         if (ok) done++;
