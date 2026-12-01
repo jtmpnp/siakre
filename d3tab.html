@@ -2888,7 +2888,7 @@
   // langsung tampil tanpa jeda loading saat halaman dibuka lagi. Data asli
   // tetap dari server (Google Sheet) -- cache ini cuma untuk tampilan awal
   // yang lebih instan, lalu tetap ditimpa begitu jawaban server datang.
-  const DOCS_STORAGE_KEY = 'pnp_jtm_docs_cache';
+  const DOCS_STORAGE_KEY = 'pnp_jtm_docs_cache_d3tab';
 
   function loadDocsLocalCache() {
     try {
@@ -2995,7 +2995,7 @@
     if (!uploadEnabled) return;
     try {
       const res = await fetch(CONFIG.APPS_SCRIPT_URL + '?action=getSkor', { method: 'GET' });
-      const result = await res.json();
+      const result = await parseServerResponse(res);
       if (result.success) {
         skorData = result.data || {};
         saveSkorLocalCache();
@@ -3040,7 +3040,7 @@
           value: (value === '' || value === null || value === undefined) ? '' : Number(value)
         })
       });
-      const result = await res.json();
+      const result = await parseServerResponse(res);
       if (!result.success) {
         if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); }
         alert('Gagal menyimpan skor ke server: ' + (result.error || 'tidak diketahui') + '\nPerubahan baru tersimpan sementara di browser ini, coba isi ulang.');
@@ -3088,23 +3088,74 @@
     document.getElementById('totalSkorAvg').textContent = avg;
   }
 
-  // Password admin disimpan sementara di sessionStorage supaya tidak perlu
-  // diketik ulang setiap upload/hapus selama tab browser masih terbuka.
-  // Otomatis hilang saat tab ditutup.
+  // ===== Verifikasi password admin PER PRODI (D3 Alat Berat) =====
+  // Hanya password milik prodi ini yang diterima. Password salah -> Mode Admin
+  // tidak aktif. Yang disimpan di sini hanya hash SHA-256, bukan teksnya.
+  const ADMIN_PRODI_NAME = 'D3 Alat Berat';
+  const ADMIN_PASSWORD_HASH = 'd6329db349f79769b628849dc7ee256d9739ee109dd1099dbf593dd2d5091b03';
+  const ADMIN_SESSION_KEY = 'adminPassword_d3tab';
+
+  function sha256Hex(str) {
+    const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    const bytes = Array.from(new TextEncoder().encode(str));
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (let i = 7; i >= 0; i--) bytes.push(i >= 4 ? 0 : (bitLen >>> (i * 8)) & 0xff);
+    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < bytes.length; off += 64) {
+      const w = new Array(64);
+      for (let i = 0; i < 16; i++) w[i] = (bytes[off+i*4]<<24)|(bytes[off+i*4+1]<<16)|(bytes[off+i*4+2]<<8)|bytes[off+i*4+3];
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i-15],7) ^ rotr(w[i-15],18) ^ (w[i-15]>>>3);
+        const s1 = rotr(w[i-2],17) ^ rotr(w[i-2],19) ^ (w[i-2]>>>10);
+        w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+      }
+      let [a,b,c,d,e,f,g,h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        const S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H = [(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+    }
+    return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+
+  function isAdminPasswordValid(pwd) {
+    return !!pwd && sha256Hex(pwd) === ADMIN_PASSWORD_HASH;
+  }
+
+  // Password admin (yang SUDAH terverifikasi) disimpan sementara di sessionStorage
+  // supaya tidak perlu diketik ulang selama tab terbuka. Hilang saat tab ditutup.
   function getAdminPassword(promptText) {
-    const cached = sessionStorage.getItem('adminPassword');
-    if (cached) return cached;
+    const cached = sessionStorage.getItem(ADMIN_SESSION_KEY);
+    if (cached && isAdminPasswordValid(cached)) return cached;
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
     const pwd = window.prompt(promptText);
-    if (pwd) sessionStorage.setItem('adminPassword', pwd);
-    return pwd; // null = dibatalkan, '' = OK tapi kosong, string = terisi
+    if (pwd === null) return null;          // dibatalkan
+    if (!pwd) return '';                    // kosong
+    if (!isAdminPasswordValid(pwd)) {
+      alert('Password salah! Password admin untuk ' + ADMIN_PRODI_NAME + ' tidak cocok. Mode admin tidak diaktifkan.');
+      return null;
+    }
+    sessionStorage.setItem(ADMIN_SESSION_KEY, pwd);
+    return pwd;
   }
 
   function clearAdminPassword() {
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
     sessionStorage.removeItem('adminPassword');
   }
 
   function isAdminUnlocked() {
-    return !!sessionStorage.getItem('adminPassword');
+    const cached = sessionStorage.getItem(ADMIN_SESSION_KEY);
+    return !!cached && isAdminPasswordValid(cached);
   }
 
   function updateAdminBtn() {
@@ -3137,6 +3188,18 @@
     updateAdminBtn();
     const fileInput = document.getElementById('file-input-' + itemId);
     if (fileInput) fileInput.click();
+  }
+
+  // Baca respons Apps Script dengan aman. Kalau yang kembali bukan JSON (mis. halaman
+  // error HTML dari Google), tampilkan pesan yang jelas, bukan "Unexpected token <".
+  async function parseServerResponse(res) {
+    const txt = await res.text();
+    try {
+      return JSON.parse(txt);
+    } catch (e) {
+      console.error('Respon server bukan JSON (status ' + res.status + '):', txt.slice(0, 800));
+      throw new Error('Server tidak mengembalikan data yang valid. Kemungkinan Apps Script belum di-deploy ulang, belum diizinkan aksesnya, atau error di script (cek menu Executions di Apps Script).');
+    }
   }
 
   function readFileAsBase64(file) {
@@ -3248,7 +3311,7 @@
           standarJudul: sectionTitle
         })
       });
-      const result = await res.json();
+      const result = await parseServerResponse(res);
       if (result.success) {
         if (!uploadedDocs[itemId]) uploadedDocs[itemId] = [];
         uploadedDocs[itemId].push({ docId: result.docId, nama: result.nama, link: result.link });
@@ -3257,10 +3320,10 @@
         renderTable(currentYear);
       } else {
         if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); renderTable(currentYear); }
-        if (statusEl) statusEl.textContent = ' Gagal: ' + (result.error || 'tidak diketahui');
+        if (statusEl) statusEl.textContent = ' Gagal: ' + (result.error || 'tidak diketahui'); alert('Gagal menyimpan: ' + (result.error || 'tidak diketahui'));
       }
     } catch (err) {
-      if (statusEl) statusEl.textContent = ' Gagal menyimpan link: ' + err.message;
+      if (statusEl) statusEl.textContent = ' Gagal menyimpan link: ' + err.message; alert('Gagal menyimpan link: ' + err.message); console.error(err);
     }
   }
 
@@ -3315,7 +3378,7 @@
           standarJudul: sectionTitle
         })
       });
-      const result = await res.json();
+      const result = await parseServerResponse(res);
       stopSimulated();
       if (result.success) {
         if (!uploadedDocs[itemId]) uploadedDocs[itemId] = [];
@@ -3327,12 +3390,12 @@
       } else {
         finishDocProgress(itemId, false);
         if (result.error && /password/i.test(result.error)) { clearAdminPassword(); updateAdminBtn(); renderTable(currentYear); }
-        if (statusEl) statusEl.textContent = ' Gagal: ' + (result.error || 'tidak diketahui');
+        if (statusEl) statusEl.textContent = ' Gagal: ' + (result.error || 'tidak diketahui'); alert('Gagal menyimpan: ' + (result.error || 'tidak diketahui'));
       }
     } catch (err) {
       stopSimulated();
       finishDocProgress(itemId, false);
-      if (statusEl) statusEl.textContent = ' Gagal mengunggah: ' + err.message;
+      if (statusEl) statusEl.textContent = ' Gagal mengunggah: ' + err.message; alert('Gagal mengunggah: ' + err.message); console.error(err);
     } finally {
       inputEl.value = '';
     }
@@ -3354,7 +3417,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action: 'rename', password: password, docId: docId, nama: trimmed })
       });
-      const result = await res.json();
+      const result = await parseServerResponse(res);
       if (result.success) {
         if (uploadedDocs[itemId]) {
           const doc = uploadedDocs[itemId].find(d => d.docId === docId);
@@ -3386,7 +3449,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action: 'delete', password: password, docId: docId })
       });
-      const result = await res.json();
+      const result = await parseServerResponse(res);
       stopSimulated();
       if (result.success) {
         if (uploadedDocs[itemId]) {
@@ -3410,7 +3473,7 @@
     if (!uploadEnabled) return;
     try {
       const res = await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'GET' });
-      const result = await res.json();
+      const result = await parseServerResponse(res);
       if (result.success) {
         uploadedDocs = result.data || {};
         saveDocsLocalCache();
